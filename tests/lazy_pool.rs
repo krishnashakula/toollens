@@ -95,3 +95,44 @@ async fn lazy_pool_indexes_once_starts_on_demand_and_evicts_lru() {
         "a changed config is re-indexed"
     );
 }
+
+/// `npx.cmd` and friends are wrappers: the real server is a grandchild that can outlive the
+/// wrapper and keep our pipes open. The gateway must still exit, and take the tree with it.
+#[cfg(windows)]
+#[test]
+fn exits_when_a_wrapped_server_outlives_stdin_closing() {
+    use std::{
+        process::{Command, Stdio},
+        time::{Duration, Instant},
+    };
+    let exe = env!("CARGO_BIN_EXE_toollens");
+    let dir = tempfile::tempdir().unwrap();
+    let wrapper = dir.path().join("stubborn.cmd");
+    // The fixture exits when stdin closes; the background ping lives on, holding stderr.
+    std::fs::write(
+        &wrapper,
+        format!("@echo off\r\nstart /b ping -n 120 127.0.0.1 >nul\r\n\"{exe}\" fixture deploy\r\n"),
+    )
+    .unwrap();
+    let cfg = dir.path().join("gateway.json");
+    std::fs::write(
+        &cfg,
+        json!({"mcpServers": {"stubborn": {"command": wrapper, "args": []}}}).to_string(),
+    )
+    .unwrap();
+    let mut index = Command::new(exe)
+        .args(["index", "--config"])
+        .arg(&cfg)
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
+        .unwrap();
+    let deadline = Instant::now() + Duration::from_secs(30);
+    while index.try_wait().unwrap().is_none() {
+        if Instant::now() > deadline {
+            index.kill().unwrap();
+            panic!("`index` was still running 30 s after it had nothing left to do");
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
+}

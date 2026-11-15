@@ -17,6 +17,7 @@ use std::{
 };
 
 use anyhow::{Context, anyhow};
+use process_wrap::tokio::{CommandWrap, KillOnDrop};
 use rmcp::{
     RoleClient, ServiceExt,
     model::{CallToolRequestParams, CallToolResult, Tool},
@@ -63,6 +64,14 @@ impl Upstream {
             .env_clear()
             .envs(inherited_env(std::env::vars()))
             .envs(&cfg.env);
+        let mut cmd = CommandWrap::from(cmd);
+        // rmcp stops a server from a task it spawns; once the runtime is shutting down that task
+        // never runs, and a server that ignores stdin closing would outlive us. On Windows it
+        // also holds the pipes the runtime is still reading, so the gateway could not exit.
+        cmd.wrap(KillOnDrop);
+        // The whole tree, not just the process we started: `npx.cmd` is a wrapper around node.
+        #[cfg(windows)]
+        cmd.wrap(process_wrap::tokio::JobObject);
         let (transport, stderr) = TokioChildProcess::builder(cmd)
             .stderr(Stdio::piped())
             .spawn()

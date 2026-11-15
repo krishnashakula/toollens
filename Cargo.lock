@@ -2212,6 +2212,7 @@ dependencies = [
  "anyhow",
  "axum",
  "jsonschema",
+ "process-wrap",
  "reqwest",
  "rmcp",
  "rusqlite",
