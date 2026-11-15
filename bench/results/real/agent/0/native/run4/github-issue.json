@@ -1,0 +1,66 @@
+{
+  "task": "github-issue",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Open a GitHub issue in the repository acme/webapp titled 'Login button unresponsive on Safari'.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "owner": "acme",
+            "repo": "webapp",
+            "title": "Login button unresponsive on Safari"
+          },
+          "name": "github__create_issue"
+        }
+      ],
+      "elapsed_ms": 7252.0,
+      "input_tokens": 2748,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"error\":\"github/create_issue failed: Mcp error: -32603: Failed to create issue: Requires authentication\\nStack: GitHubAuthenticationError: Requires authentication\\n    at createGitHubError (file:///cache/npm/_npx/812ed9af46615848/node_modules/@modelcontextprotocol/server-github/dist/common/errors.js:55:20)\\n    at githubRequest (file:///cache/npm/_npx/812ed9af46615848/node_modules/@modelcontextprotocol/server-github/dist/common/utils.js:38:15)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\\n    at async file:///cache/npm/_npx/812ed9af46615848/node_modules/@modelcontextprotocol/server-github/dist/index.js:251:35\",\"outcome\":\"failed\"}",
+      "elapsed_ms": 8993.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "github__create_issue"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 13267.0,
+      "input_tokens": 5117,
+      "kind": "assistant",
+      "text": "I couldn't open the issue. The call to create \"Login button unresponsive on Safari\" in acme/webapp was rejected with the error **\"Requires authentication.\"** The GitHub connection doesn't have valid credentials. Either no token is set, or the one that is set has expired or is invalid. No issue was created, so there's no issue number to give you.\n\nTo fix this, someone needs to set up or renew the GitHub token for the GitHub connection, and it needs permission to create issues in acme/webapp. Once that's done, I can try again. I can also add a description, labels or assignees if you'd like."
+    }
+  ],
+  "final_text": "I couldn't open the issue. The call to create \"Login button unresponsive on Safari\" in acme/webapp was rejected with the error **\"Requires authentication.\"** The GitHub connection doesn't have valid credentials. Either no token is set, or the one that is set has expired or is invalid. No issue was created, so there's no issue number to give you.\n\nTo fix this, someone needs to set up or renew the GitHub token for the GitHub connection, and it needs permission to create issues in acme/webapp. Once that's done, I can try again. I can also add a description, labels or assignees if you'd like.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "failed",
+      "tool": "github/create_issue"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 2,
+    "input_tokens": 5117,
+    "output_tokens": 359,
+    "cache_read_tokens": 5109,
+    "cache_write_tokens": 0,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1286,
+    "invocations": 1,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 13282.7722,
+    "cost_usd": 0.0082338
+  }
+}

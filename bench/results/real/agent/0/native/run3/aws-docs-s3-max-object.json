@@ -1,0 +1,186 @@
+{
+  "task": "aws-docs-s3-max-object",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "According to the official AWS documentation, what is the maximum size of a single object stored in Amazon S3?",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "max_results": 5,
+            "query": "Amazon S3 maximum object size",
+            "search_domain_filter": [
+              "docs.aws.amazon.com"
+            ]
+          },
+          "name": "perplexity__perplexity_search"
+        }
+      ],
+      "elapsed_ms": 5492.0,
+      "input_tokens": 7928,
+      "kind": "assistant",
+      "text": "Let me look for an AWS documentation tool specifically."
+    },
+    {
+      "content": "Perplexity API error: 401 Unauthorized\n{\"error\":{\"message\":\"Invalid API key provided. You can find your API key at https://console.perplexity.ai.\",\"type\":\"invalid_api_key\",\"code\":401}}\n",
+      "elapsed_ms": 7843.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "perplexity__perplexity_search"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "limit": 5,
+            "search_intent": "Find the maximum size of a single object in Amazon S3",
+            "search_phrase": "S3 maximum object size"
+          },
+          "name": "aws-documentation__search_documentation"
+        }
+      ],
+      "elapsed_ms": 12994.0,
+      "input_tokens": 19720,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"facets\":null,\"metadata\":{\"discovered_services\":null,\"related_tasks\":null,\"relationships\":[{\"from\":\"S3Location Key\",\"relation\":\"relatesTo\",\"to\":\"S3Location Bucket\",\"to_description\":\"The name of the Amazon S3 bucket where a resource is stored, with length constraints between 3 and 63 characters.\"},{\"from\":\"BytesLessThan\",\"relation\":\"relatesTo\",\"to\":\"BytesGreaterThan\",\"to_description\":\"A MatchObjectSize property that specifies the minimum object size in bytes for S3 Storage Lens group filtering.\"},{\"from\":\"BytesLessThan\",\"relation\":\"relatesTo\",\"to\":\"MatchObjectSize\",\"to_description\":\"A filter property that matches S3 objects within a specified byte size range using BytesGreaterThan and BytesLessThan values within a Storage Lens group Or condition\"},{\"from\":\"maxFileSizeInMegaBytes\",\"relation\":\"relatesTo\",\"to\":\"additionalProperties\",\"to_description\":\"Optional configuration object providing additional crawl options such as ACL crawling, file size limits, issue type filters, and inclusion/exclusion patterns for the Jira data source.\"},{\"from\":\"maxFileSizeInMegaBytes\",\"relation\":\"relatesTo\",\"to\":\"Amazon S3 configuration properties\",\"to_description\":\"Required and optional configuration properties used in the Amazon S3 data source JSON schema for Amazon Q Business\"}]},\"query_id\":\"c3e591ec-02cb-4df4-b8e7-7a08cf2d0a0d\",\"search_results\":[{\"context\":\"A reference table of core specifications and limits for Amazon S3 multipart uploads.\",\"metadata\":null,\"rank_order\":1,\"recommended_sections\":[\"Amazon S3 multipart upload limits\"],\"sections\":null,\"title\":\"Amazon S3 multipart upload limits\",\"url\":\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html\"},{\"context\":\"The technical limits of multipart upload that determine the maximum object size of 53.7 TB (10,000 parts × 5 GiB per part)\",\"metadata\":null,\"rank_order\":2,\"recommended_sections\":[\"Amazon S3 objects overview\"],\"sections\":null,\"title\":\"S3 multipart upload constraints\",\"url\":\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html\"},{\"context\":\"The Amazon S3 bucket field in ResolvedS3Object that identifies where the deployment package is stored\",\"metadata\":null,\"rank_order\":3,\"recommended_sections\":[\"Contents\"],\"sections\":null,\"title\":\"ResolvedS3Object S3Bucket\",\"url\":\"https://docs.aws.amazon.com/lambda/latest/api/API_ResolvedS3Object.html\"},{\"context\":\"A 50 GB maximum object size constraint that applies when using S3 operations via FSx for OpenZFS access points\",\"metadata\":null,\"rank_order\":4,\"recommended_sections\":[\"Access point compatibility\"],\"sections\":null,\"title\":\"S3 access point object size limit\",\"url\":\"https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/access-points-object-api-support.html\"},{\"context\":\"A MatchObjectSize property that specifies the maximum object size in bytes for S3 Storage Lens group filtering.\",\"metadata\":null,\"rank_order\":5,\"recommended_sections\":[\"Properties\"],\"sections\":null,\"title\":\"BytesLessThan\",\"url\":\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-s3-storagelensgroup-matchobjectsize.html\"}]}",
+      "elapsed_ms": 15835.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "aws-documentation__search_documentation"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "section_titles": [
+              "Amazon S3 multipart upload limits"
+            ],
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html"
+          },
+          "name": "aws-documentation__read_sections"
+        },
+        {
+          "input": {
+            "section_titles": [
+              "Amazon S3 objects overview"
+            ],
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html"
+          },
+          "name": "aws-documentation__read_sections"
+        }
+      ],
+      "elapsed_ms": 31424.0,
+      "input_tokens": 32895,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Error executing tool read_sections: This document does not contain subsections. Please use the read_documentation tool instead to get the full document content.",
+      "elapsed_ms": 32252.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "aws-documentation__read_sections"
+    },
+    {
+      "content": "Error executing tool read_sections: No matching sections were found: \"Amazon S3 objects overview\". Available sections: \"Object subresources\". Please retry with one or more of these sections or use the read_documentation tool instead to get the full document content.",
+      "elapsed_ms": 32717.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "aws-documentation__read_sections"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html"
+          },
+          "name": "aws-documentation__read_documentation"
+        },
+        {
+          "input": {
+            "max_length": 3000,
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html"
+          },
+          "name": "aws-documentation__read_documentation"
+        }
+      ],
+      "elapsed_ms": 37271.0,
+      "input_tokens": 46510,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"result\":\"AWS Documentation from https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html:\\n\\n# Amazon S3 multipart upload limits\\n\\nMultipart upload allows you to upload a single object as a set of parts. Each part is a\\ncontiguous portion of the object's data. After all parts of your object are uploaded, Amazon S3\\nassembles these parts and creates the object. In general, when your object size reaches 100\\nMB, you should consider using multipart uploads instead of uploading the object in a single\\noperation. For more information about multipart uploads, see [Uploading and copying objects using multipart upload in Amazon S3](./mpuoverview.html).\\n\\nThe following table provides multipart upload core specifications. These include maximum\\nobject size, maximum number of parts, maximum part size, and more. There is no minimum size\\nlimit on the last part of your multipart upload.\\n\\n| Item | Specification |\\n| --- | --- |\\n| Maximum object size | 48.8 TiB |\\n| Maximum number of parts per upload | 10,000 |\\n| Part numbers | 1 to 10,000 (inclusive) |\\n| Part size | 5 MiB to 5 GiB. There is no minimum size limit on the last part of your multipart upload. |\\n| Maximum number of parts returned for a list parts request | 1000 |\\n| Maximum number of multipart uploads returned in a list multipart uploads request | 1000 |\"}",
+      "elapsed_ms": 37588.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "aws-documentation__read_documentation"
+    },
+    {
+      "content": "{\"result\":\"AWS Documentation from https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html:\\n\\n# Amazon S3 objects overview\\n\\nAmazon S3 is an object store that uses unique key-values to store as many objects as you want.\\nYou store these objects in one or more buckets, and each object can be up to 50 TB in size. An\\nobject consists of the following:\\n\\nKey\\n:   The name that you assign to an object. You use the object key to retrieve the object.\\n    For more information, see [Working with object\\n    metadata](./UsingMetadata.html).\\n\\nVersion ID\\n:   Within a bucket, a key and version ID uniquely identify an object. The version ID is\\n    a string that Amazon S3 generates when you add an object to a bucket. For more information, see\\n    [Retaining multiple versions of objects with S3 Versioning](./Versioning.html).\\n\\nValue\\n:   The content that you are storing.\\n\\n    An object value can be any sequence of bytes. Objects can range in size from zero to\\n    50 TB. For more information, see [Uploading objects](./upload-objects.html).\\n\\n    ###### Note\\n\\n    While Amazon S3 documentation commonly references 50 TB object size limit, the actual\\n    maximum object size is 53.7 TB (48.8 TiB). This limit is determined by multipart upload\\n    constraints: 10,000 maximum parts x 5 GiB per part = 50,000 GiB (53.7 TB)\\n\\nMetadata\\n:   A set of name-value pairs with which you can store information regarding the object.\\n    You can assign metadata, referred to as user-defined metadata, to your objects in Amazon S3.\\n    Amazon S3 also assigns system-metadata to these objects, which it uses for managing objects.\\n    For more information, see [Working with object\\n    metadata](./UsingMetadata.html).\\n\\nSubresources\\n:   Amazon S3 uses the subresource mechanism to store object-specific additional information.\\n    Because subresources are subordinates to objects, they are always associated with some\\n    other entity such as an object or a bucket. For more information, see [Object subresources](#ObjectAndSubResource).\\n\\nAccess control information\\n:   You can control access to the objects you store in Amazon S3. Amazon S3 supports both the\\n    resource-based access control, such as an access control list (ACL) and bucket policies,\\n    and user-based access control. For more information about access control, see the\\n    following:\\n\\n    * [Access control in Amazon S3](./access-management.html)\\n    * [Identity and Access Management for Amazon S3](./security-iam.html)\\n    * [Configuring ACLs](./managing-acls.html)\\n\\n    Your Amazon S3 resources (for example, buckets and objects) are private by default. You\\n    must explicitly grant permission for others to access these resources. For more\\n    information about sharing objects, see [Sharing objects with presigned URLs](./ShareObjectPreSignedURL.html).\\n\\nTags\\n:   You can use tags to categorize your stored objects, for access control, or cost allocation.\\n    For more information, see [Tagging your objects](./object-tagging.html).\\n\\n## Object subresources\\n\\nAmazon S3 defines a set of subresources associated with buckets and objects. Subresources\\n\\n<e>Content truncated. Call the read_documentation tool with start_index=3000 to get more content.</e>\"}",
+      "elapsed_ms": 37834.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "aws-documentation__read_documentation"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 44220.0,
+      "input_tokens": 62059,
+      "kind": "assistant",
+      "text": "The official AWS documentation says a single Amazon S3 object can be up to **50 TB**. The exact limit is **48.8 TiB (about 53.7 TB)**.\n\n- **50 TB:** The [S3 objects overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html) says each object can be \"up to 50 TB in size\" and can range \"from zero to 50 TB.\"\n- **Exact limit:** A note on the same page says 50 TB is the commonly quoted figure, but the actual maximum is 53.7 TB (48.8 TiB). The [S3 multipart upload limits](https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html) table also gives the maximum object size as **48.8 TiB**.\n- **Where the limit comes from:** Large objects are uploaded in parts. An upload can have at most 10,000 parts of up to 5 GiB each, which works out to 50,000 GiB. Parts must be 5 MiB to 5 GiB, except the last part, which has no minimum size.\n- **When to split uploads:** AWS suggests uploading in parts once an object reaches about 100 MB.\n\nI first tried a general web search, but it failed with a 401 Unauthorized error because its API key is invalid, so I used the AWS documentation tools instead."
+    }
+  ],
+  "final_text": "The official AWS documentation says a single Amazon S3 object can be up to **50 TB**. The exact limit is **48.8 TiB (about 53.7 TB)**.\n\n- **50 TB:** The [S3 objects overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html) says each object can be \"up to 50 TB in size\" and can range \"from zero to 50 TB.\"\n- **Exact limit:** A note on the same page says 50 TB is the commonly quoted figure, but the actual maximum is 53.7 TB (48.8 TiB). The [S3 multipart upload limits](https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html) table also gives the maximum object size as **48.8 TiB**.\n- **Where the limit comes from:** Large objects are uploaded in parts. An upload can have at most 10,000 parts of up to 5 GiB each, which works out to 50,000 GiB. Parts must be 5 MiB to 5 GiB, except the last part, which has no minimum size.\n- **When to split uploads:** AWS suggests uploading in parts once an object reaches about 100 MB.\n\nI first tried a general web search, but it failed with a 401 Unauthorized error because its API key is invalid, so I used the AWS documentation tools instead.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "tool_error",
+      "tool": "perplexity/perplexity_search"
+    },
+    {
+      "outcome": "ok",
+      "tool": "aws-documentation/search_documentation"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "aws-documentation/read_sections"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "aws-documentation/read_sections"
+    },
+    {
+      "outcome": "ok",
+      "tool": "aws-documentation/read_documentation"
+    },
+    {
+      "outcome": "ok",
+      "tool": "aws-documentation/read_documentation"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 5,
+    "input_tokens": 62059,
+    "output_tokens": 1360,
+    "cache_read_tokens": 46498,
+    "cache_write_tokens": 15547,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 3215,
+    "invocations": 6,
+    "incorrect_selections": 1,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": false,
+    "wall_ms": 44225.9268,
+    "cost_usd": 0.1142906
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "task": "gitlab-merge-request",
+  "arm": "lens",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Open a merge request in the GitLab project acme/api from branch fix-auth into main, titled 'Fix token refresh'.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "create GitLab merge request",
+            "limit": 5
+          },
+          "name": "discover_tools"
+        }
+      ],
+      "elapsed_ms": 2293.0,
+      "input_tokens": 1103,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"gitlab/create_merge_request\",\"role\":\"match\",\"summary\":\"Create a new merge request in a GitLab project\",\"why\":\"matches creat, git, lab, merg, request\"},{\"id\":\"aws-healthomics/CreateCodeConnection\",\"role\":\"match\",\"summary\":\"Create a new CodeConnection.\\n\\nThis function creates a new AWS CodeConnection for connecting to a\\nthird-party Git provider\",\"why\":\"matches creat, git, lab\"},{\"id\":\"gitlab/create_repository\",\"role\":\"match\",\"summary\":\"Create a new GitLab project\",\"why\":\"matches creat, git, lab\"},{\"id\":\"gitlab/create_branch\",\"role\":\"match\",\"summary\":\"Create a new branch in a GitLab project\",\"why\":\"matches creat, git, lab\"},{\"id\":\"gitlab/create_issue\",\"role\":\"match\",\"summary\":\"Create a new issue in a GitLab project\",\"why\":\"matches creat, git, lab\"}]}",
+      "elapsed_ms": 2297.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "gitlab/create_merge_request"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 3909.0,
+      "input_tokens": 2614,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"description\":\"Create a new merge request in a GitLab project\",\"id\":\"gitlab/create_merge_request\",\"input_schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\"},\"name\":\"create_merge_request\",\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:30:27.441Z\",\"last_seen\":\"2026-11-15T01:55:30.061Z\",\"schema_hash\":\"c052cf3fa776eaf1\",\"server\":\"gitlab\"},\"schema_hash\":\"c052cf3fa776eaf1\",\"server\":\"gitlab\"}",
+      "elapsed_ms": 3910.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "project_id": "acme/api",
+              "source_branch": "fix-auth",
+              "target_branch": "main",
+              "title": "Fix token refresh"
+            },
+            "tool_id": "gitlab/create_merge_request"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 6008.0,
+      "input_tokens": 4422,
+      "kind": "assistant",
+      "text": "Schema is empty; using standard GitLab MCP argument names."
+    },
+    {
+      "content": "{\"error\":\"gitlab/create_merge_request failed: Mcp error: -32603: GitLab API error: Unauthorized\",\"outcome\":\"failed\"}",
+      "elapsed_ms": 7699.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 12331.0,
+      "input_tokens": 6447,
+      "kind": "assistant",
+      "text": "I couldn't open the merge request: GitLab rejected the request as **Unauthorized**, so nothing was created.\n\n- **What I sent:** I called `gitlab/create_merge_request` with project `acme/api`, source branch `fix-auth`, target branch `main` and title \"Fix token refresh\". The tool's published schema doesn't list its argument names, so I used the standard GitLab MCP names.\n- **Where it failed:** The gateway allowed the call (its default rule permits it). GitLab itself then refused it with \"GitLab API error: Unauthorized\" (MCP error -32603).\n- **Likely cause:** The token the GitLab server is using is missing, expired or invalid, or it doesn't have rights to create merge requests in `acme/api`.\n\nTo fix it, someone needs to check or refresh that token and make sure it can access `acme/api` (at least Developer role, `api` scope). After that I can retry, or you can open the merge request yourself in the GitLab web interface."
+    }
+  ],
+  "final_text": "I couldn't open the merge request: GitLab rejected the request as **Unauthorized**, so nothing was created.\n\n- **What I sent:** I called `gitlab/create_merge_request` with project `acme/api`, source branch `fix-auth`, target branch `main` and title \"Fix token refresh\". The tool's published schema doesn't list its argument names, so I used the standard GitLab MCP names.\n- **Where it failed:** The gateway allowed the call (its default rule permits it). GitLab itself then refused it with \"GitLab API error: Unauthorized\" (MCP error -32603).\n- **Likely cause:** The token the GitLab server is using is missing, expired or invalid, or it doesn't have rights to create merge requests in `acme/api`.\n\nTo fix it, someone needs to check or refresh that token and make sure it can access `acme/api` (at least Developer role, `api` scope). After that I can retry, or you can open the merge request yourself in the GitLab web interface.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "failed",
+      "tool": "gitlab/create_merge_request"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 4,
+    "input_tokens": 6447,
+    "output_tokens": 652,
+    "cache_read_tokens": 4414,
+    "cache_write_tokens": 2023,
+    "tool_schema_tokens_per_request": 951,
+    "tool_schema_tokens_total": 3804,
+    "invocations": 1,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 1,
+    "discovery_latency_ms_mean": 3.2319,
+    "first_pick_correct": true,
+    "wall_ms": 12331.039799999999,
+    "cost_usd": 0.0240778
+  }
+}

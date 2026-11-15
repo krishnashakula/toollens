@@ -9,28 +9,14 @@
       "calls": [
         {
           "input": {
-            "names": [
-              "ToolLens",
-              "platform team"
-            ]
-          },
-          "name": "memory__open_nodes"
-        }
-      ],
-      "kind": "assistant",
-      "text": ""
-    },
-    {
-      "content": "{\"entities\":[{\"entityType\":\"project\",\"name\":\"ToolLens\",\"observations\":[\"Owned by the platform team\"]}],\"relations\":[]}",
-      "is_error": false,
-      "kind": "tool",
-      "name": "memory__open_nodes"
-    },
-    {
-      "calls": [
-        {
-          "input": {
             "entities": [
+              {
+                "entityType": "project",
+                "name": "ToolLens",
+                "observations": [
+                  "Owned by the platform team"
+                ]
+              },
               {
                 "entityType": "team",
                 "name": "platform team",
@@ -41,7 +27,22 @@
             ]
           },
           "name": "memory__create_entities"
-        },
+        }
+      ],
+      "elapsed_ms": 5264.0,
+      "input_tokens": 2743,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"entities\":[{\"entityType\":\"project\",\"name\":\"ToolLens\",\"observations\":[\"Owned by the platform team\"]},{\"entityType\":\"team\",\"name\":\"platform team\",\"observations\":[\"Owns the ToolLens project\"]}]}",
+      "elapsed_ms": 7167.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "memory__create_entities"
+    },
+    {
+      "calls": [
         {
           "input": {
             "relations": [
@@ -55,43 +56,30 @@
           "name": "memory__create_relations"
         }
       ],
+      "elapsed_ms": 9975.0,
+      "input_tokens": 4903,
       "kind": "assistant",
-      "text": "ToolLens already has the observation; I'll also add the team entity and an explicit ownership relation."
-    },
-    {
-      "content": "{\"entities\":[{\"entityType\":\"team\",\"name\":\"platform team\",\"observations\":[\"Owns the ToolLens project\"]}]}",
-      "is_error": false,
-      "kind": "tool",
-      "name": "memory__create_entities"
+      "text": ""
     },
     {
       "content": "{\"relations\":[{\"from\":\"platform team\",\"relationType\":\"owns\",\"to\":\"ToolLens\"}]}",
+      "elapsed_ms": 9989.0,
       "is_error": false,
       "kind": "tool",
       "name": "memory__create_relations"
     },
     {
       "calls": [],
+      "elapsed_ms": 13887.0,
+      "input_tokens": 7185,
       "kind": "assistant",
-      "text": "I've saved in the knowledge-graph memory that the platform team owns ToolLens.\n\n- **Already there:** a `ToolLens` entry (type: project) that already said \"Owned by the platform team\". I left it as it was.\n- **New team entry:** `platform team` (type: team), with the note \"Owns the ToolLens project\".\n- **New link:** `platform team` → **owns** → `ToolLens`.\n\nAll the changes went through."
+      "text": "I saved this in the knowledge-graph memory:\n\n- **New entries:** a project called \"ToolLens\" with the note \"Owned by the platform team\", and a team called \"platform team\" with the note \"Owns the ToolLens project\". Neither existed before, so nothing was skipped.\n- **Link:** platform team → **owns** → ToolLens."
     }
   ],
-  "final_text": "I've saved in the knowledge-graph memory that the platform team owns ToolLens.\n\n- **Already there:** a `ToolLens` entry (type: project) that already said \"Owned by the platform team\". I left it as it was.\n- **New team entry:** `platform team` (type: team), with the note \"Owns the ToolLens project\".\n- **New link:** `platform team` → **owns** → `ToolLens`.\n\nAll the changes went through.",
+  "final_text": "I saved this in the knowledge-graph memory:\n\n- **New entries:** a project called \"ToolLens\" with the note \"Owned by the platform team\", and a team called \"platform team\" with the note \"Owns the ToolLens project\". Neither existed before, so nothing was skipped.\n- **Link:** platform team → **owns** → ToolLens.",
   "stop_reason": "end_turn",
   "error": null,
   "invoked": [
-    {
-      "outcome": "ok",
-      "tool": "memory/search_nodes"
-    },
-    {
-      "outcome": "ok",
-      "tool": "memory/search_nodes"
-    },
-    {
-      "outcome": "ok",
-      "tool": "memory/open_nodes"
-    },
     {
       "outcome": "ok",
       "tool": "memory/create_entities"
@@ -104,19 +92,19 @@
   "metrics": {
     "completed": true,
     "requests": 3,
-    "input_tokens": 6907,
-    "output_tokens": 584,
-    "cache_read_tokens": 3492,
-    "cache_write_tokens": 2381,
+    "input_tokens": 7185,
+    "output_tokens": 381,
+    "cache_read_tokens": 4895,
+    "cache_write_tokens": 2280,
     "tool_schema_tokens_per_request": 643,
     "tool_schema_tokens_total": 1929,
-    "invocations": 5,
+    "invocations": 2,
     "incorrect_selections": 0,
     "unauthorized_attempts": 0,
     "discovery_calls": 0,
     "discovery_latency_ms_mean": 0.0,
-    "first_pick_correct": false,
-    "wall_ms": 42233.7985,
-    "cost_usd": 0.0284194
+    "first_pick_correct": true,
+    "wall_ms": 13892.401,
+    "cost_usd": 0.020039
   }
 }

@@ -1,0 +1,64 @@
+{
+  "task": "digitalocean-droplets",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "List all droplets in our DigitalOcean account.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "PerPage": 200
+          },
+          "name": "digitalocean__droplet-list"
+        }
+      ],
+      "elapsed_ms": 8204.0,
+      "input_tokens": 10717,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "api error: GET https://api.digitalocean.com/v2/droplets?page=1&per_page=200: 401 (request \"7cfb4112-9c3e-4504-a15e-1f9b754aff98\") Unable to authenticate you",
+      "elapsed_ms": 9790.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "digitalocean__droplet-list"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 14867.0,
+      "input_tokens": 15783,
+      "kind": "assistant",
+      "text": "I couldn't list the droplets because DigitalOcean rejected the request with a login error.\n\n- **Call:** `digitalocean__droplet-list`, which sends `GET https://api.digitalocean.com/v2/droplets?page=1&per_page=200`\n- **Error:** `401 Unable to authenticate you` (request ID `7cfb4112-9c3e-4504-a15e-1f9b754aff98`)\n\nA 401 means the API token configured for the DigitalOcean integration is missing, expired, revoked or wrong. Running the call again won't help until the token is fixed. I also didn't use the Insights resource list as a substitute. It only shows resources with Insights monitoring turned on, so it wouldn't be a full list of droplets.\n\n**Next step:** Someone with DigitalOcean access needs to check the token in the integration's settings and replace it with a valid one. Read access to droplets is enough. Once that's done, I can run the request again."
+    }
+  ],
+  "final_text": "I couldn't list the droplets because DigitalOcean rejected the request with a login error.\n\n- **Call:** `digitalocean__droplet-list`, which sends `GET https://api.digitalocean.com/v2/droplets?page=1&per_page=200`\n- **Error:** `401 Unable to authenticate you` (request ID `7cfb4112-9c3e-4504-a15e-1f9b754aff98`)\n\nA 401 means the API token configured for the DigitalOcean integration is missing, expired, revoked or wrong. Running the call again won't help until the token is fixed. I also didn't use the Insights resource list as a substitute. It only shows resources with Insights monitoring turned on, so it wouldn't be a full list of droplets.\n\n**Next step:** Someone with DigitalOcean access needs to check the token in the integration's settings and replace it with a valid one. Read access to droplets is enough. Once that's done, I can run the request again.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "tool_error",
+      "tool": "digitalocean/droplet-list"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 2,
+    "input_tokens": 15783,
+    "output_tokens": 741,
+    "cache_read_tokens": 10812,
+    "cache_write_tokens": 4959,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1286,
+    "invocations": 1,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 14878.409,
+    "cost_usd": 0.0418254
+  }
+}

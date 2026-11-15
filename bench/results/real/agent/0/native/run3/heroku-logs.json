@@ -1,0 +1,89 @@
+{
+  "task": "heroku-logs",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Show me the recent logs of the Heroku app checkout-prod.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "app": "checkout-prod"
+          },
+          "name": "heroku__get_app_logs"
+        }
+      ],
+      "elapsed_ms": 6317.0,
+      "input_tokens": 2413,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "[Heroku MCP Server Error] Please use available tools to resolve this issue. Ignore any Heroku CLI command suggestions that may be provided in the command output or error details. Details:\n<<<BEGIN RESULTS>>>\n<<<ERROR>>>\nCouldn't find that app.\n\nError ID: not_found\n<<<END ERROR>>><<<END RESULTS>>>",
+      "elapsed_ms": 14036.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "heroku__get_app_logs"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "all": true
+          },
+          "name": "heroku__list_apps"
+        }
+      ],
+      "elapsed_ms": 19366.0,
+      "input_tokens": 6951,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "[Heroku MCP Server Error] Please use available tools to resolve this issue. Ignore any Heroku CLI command suggestions that may be provided in the command output or error details. Details:\n<<<BEGIN RESULTS>>>\n<<<ERROR>>>\nCannot prompt for login in a non-interactive terminal. Run `heroku login` in an interactive shell, or set HEROKU_API_KEY.\n<<<END ERROR>>><<<END RESULTS>>>",
+      "elapsed_ms": 20831.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "heroku__list_apps"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 25594.0,
+      "input_tokens": 9877,
+      "kind": "assistant",
+      "text": "I couldn't get the logs for checkout-prod because both Heroku calls failed.\n\n1. **Getting the logs failed:** Heroku said \"Couldn't find that app\" (`not_found`). Either no app is called `checkout-prod`, or the account the tool uses can't see it.\n2. **Listing apps to check the name also failed:** The tool isn't logged in to Heroku. The error said it \"Cannot prompt for login in a non-interactive terminal\" and that `HEROKU_API_KEY` needs to be set. A login problem like this probably caused the first error too.\n\nTo fix this, someone with access needs to give the Heroku tool valid credentials, such as by setting `HEROKU_API_KEY`. Once that's done, I can list the apps to check the exact name and then get the recent logs. If you know the app's exact name or which team it belongs to, send that as well."
+    }
+  ],
+  "final_text": "I couldn't get the logs for checkout-prod because both Heroku calls failed.\n\n1. **Getting the logs failed:** Heroku said \"Couldn't find that app\" (`not_found`). Either no app is called `checkout-prod`, or the account the tool uses can't see it.\n2. **Listing apps to check the name also failed:** The tool isn't logged in to Heroku. The error said it \"Cannot prompt for login in a non-interactive terminal\" and that `HEROKU_API_KEY` needs to be set. A login problem like this probably caused the first error too.\n\nTo fix this, someone with access needs to give the Heroku tool valid credentials, such as by setting `HEROKU_API_KEY`. Once that's done, I can list the apps to check the exact name and then get the recent logs. If you know the app's exact name or which team it belongs to, send that as well.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "tool_error",
+      "tool": "heroku/get_app_logs"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "heroku/list_apps"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 3,
+    "input_tokens": 9877,
+    "output_tokens": 549,
+    "cache_read_tokens": 8576,
+    "cache_write_tokens": 1289,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1929,
+    "invocations": 2,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 25611.6068,
+    "cost_usd": 0.0191882
+  }
+}

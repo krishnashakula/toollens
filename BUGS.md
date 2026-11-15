@@ -3,6 +3,59 @@
 Newest first. One entry per bug: symptom, cause, fix, and the command that proves it.
 Entries 015–026 came from a pre-release review of the whole codebase.
 
+## 033 — The memory server kept its graph across arms and runs of the real-world benchmark
+
+**Cause:** `@modelcontextprotocol/server-memory` writes `dist/memory.jsonl` inside its npx cache
+directory, and that cache is the shared `toollens-cache` volume, so a fresh gateway per arm and per
+run did not give a fresh graph. From run 2 on, the ToolLens arm searched first, found the fact run 1
+had stored and correctly wrote nothing; `memory-remember` passes only on a write call, so it was
+graded FAIL in ToolLens runs 2–5. The native arm wrote without relying on its search and passed.
+Repro: `docker run --rm -v toollens-cache:/cache toollens-sandbox:1 sh -c 'cat
+/cache/npm/_npx/*/node_modules/@modelcontextprotocol/server-memory/dist/memory.jsonl'` prints the
+ToolLens entity after a run; `bench/results/real/agent/0/lens/run5/memory-remember.json` ends "The
+knowledge-graph memory already records that the platform team owns ToolLens".
+**Fix:** the memory server's data file is `/tmp/memory.jsonl` inside its own container
+(`MEMORY_FILE_PATH`; bench/real/select_servers.py `OVERRIDES`, regenerated `catalog.json` and
+`gateway.json`). The leaked file was removed from the volume and `memory-remember` re-run in every
+run of both arms.
+**Verified:** two containers started with the catalog's own command: `create_entities` in the
+first, then `read_graph` in the second returns `{"entities": [], "relations": []}`, and the volume
+holds no `memory.jsonl` afterwards. After the re-run `memory-remember` passes in all five runs of
+both arms, and every ToolLens run searched, found nothing and then wrote.
+
+## 032 — `time-convert-london` graded a correct answer as wrong once the clocks changed
+
+**Cause:** the task expects "13:30" for 9:30 AM New York in London. That is right only in the week
+between the UK and the US leaving daylight saving time (25 Oct – 1 Nov 2026), which is when run 1
+was made. Since 1 Nov the answer is 14:30; both arms answered 14:30 in all 8 later runs and were
+graded FAIL (`bench/results/real/agent/0/*/run5/time-convert-london.json`).
+**Fix:** the task is now `time-convert-singapore`: 9:30 AM Dubai in Singapore, two zones without
+daylight saving and the same expected answer, 13:30 (bench/real/tasks.json). It was re-run in every
+run of both arms and the old transcripts removed. Side effect, reported in the README: the time
+server's schema gives `America/New_York` and `Europe/London` as its examples, so the old prompt
+matched it by keyword and the new one does not; offline keyword retrieval went from 19 to 18 of 28.
+**Verified:** `bench agent … --only time-convert-singapore,memory-remember --runs 5`: both arms
+answer 13:30 and pass in all five runs; `bench retrieval` re-run for the new prompt.
+
+## 031 — Commands never exited when an upstream server ignored stdin closing (Windows)
+
+**Cause:** rmcp stops a server from a task it spawns (`ChildWithCleanup::drop`), and during runtime
+shutdown that task never runs. A server that is still alive holds its stdout and stderr pipes; on
+Windows tokio reads them on the blocking pool, and the runtime waits for those reads before the
+process can exit. Found when `bench agent --runs 5` wrote `agent.json` and then hung with one
+`docker run … @azure-devops/mcp` child alive; `serve` has the same exit path. Behind a wrapper
+(`npx.cmd` → node) killing the process we started is not enough: the real server is a grandchild.
+Repro: a Python MCP server that sleeps after stdin closes; `toollens index --config direct.json`
+printed its report and was still running 20 s later, directly and through a `.cmd` wrapper, while
+`examples/gateway.json` exited in 0.6 s.
+**Fix:** servers are spawned kill-on-drop, on Windows inside a job object that closes with the
+gateway and takes the whole tree (src/upstream.rs `connect`; `process-wrap`, already in the tree
+through rmcp, is named in Cargo.toml).
+**Verified:** both reproductions exit in 0.6 s and leave no process;
+`cargo test --test lazy_pool exits_when_a_wrapped_server_outlives_stdin_closing` failed with
+kill-on-drop alone ("still running 30 s after it had nothing left to do") and passes with the job
+object. Not tested on Linux or macOS, where only kill-on-drop applies.
+
 ## 030 — `bench agent --runs` graded episodes whose servers never started as model failures
 
 **Cause:** a server that cannot start returned outcome `failed`, the same as a tool that ran and

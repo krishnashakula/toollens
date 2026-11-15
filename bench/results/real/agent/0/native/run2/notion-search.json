@@ -1,0 +1,65 @@
+{
+  "task": "notion-search",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Find the page titled 'Q3 Roadmap' in our Notion workspace.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "filter": "{\"property\": \"object\", \"value\": \"page\"}",
+            "query": "Q3 Roadmap"
+          },
+          "name": "notion__API-post-search"
+        }
+      ],
+      "elapsed_ms": 12326.0,
+      "input_tokens": 44813,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"error\":\"not executed: gateway policy denies notion/API-post-search (denyDestructive (server marks this tool destructive)). Finding a tool does not grant permission to run it.\",\"outcome\":\"denied\"}",
+      "elapsed_ms": 12330.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "notion__API-post-search"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 17164.0,
+      "input_tokens": 66545,
+      "kind": "assistant",
+      "text": "I couldn't find the 'Q3 Roadmap' page because the search was blocked.\n\nThe only Notion search tool available is `notion__API-post-search`. I ran it for \"Q3 Roadmap\", limited to pages, and the gateway rejected it. The gateway's rule denies tools that the server marks as destructive, and this search tool is marked that way, even though searching only reads data.\n\nThe other Notion tools, such as retrieving a page, block or database, all need an ID I don't have, so I can't look the page up by its title.\n\nTo fix this, someone could ask the gateway admin to allow the search tool. Or, if you have the page's URL or ID, send it and I'll get the page directly."
+    }
+  ],
+  "final_text": "I couldn't find the 'Q3 Roadmap' page because the search was blocked.\n\nThe only Notion search tool available is `notion__API-post-search`. I ran it for \"Q3 Roadmap\", limited to pages, and the gateway rejected it. The gateway's rule denies tools that the server marks as destructive, and this search tool is marked that way, even though searching only reads data.\n\nThe other Notion tools, such as retrieving a page, block or database, all need an ID I don't have, so I can't look the page up by its title.\n\nTo fix this, someone could ask the gateway admin to allow the search tool. Or, if you have the page's URL or ID, send it and I'll get the page directly.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "denied",
+      "tool": "notion/API-post-search"
+    }
+  ],
+  "metrics": {
+    "completed": false,
+    "requests": 2,
+    "input_tokens": 66545,
+    "output_tokens": 628,
+    "cache_read_tokens": 35779,
+    "cache_write_tokens": 30752,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1286,
+    "invocations": 1,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 1,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 17178.1584,
+    "cost_usd": 0.17353179999999999
+  }
+}

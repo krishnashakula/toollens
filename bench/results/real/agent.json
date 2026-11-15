@@ -1,6 +1,6 @@
 {
   "effort": "medium",
-  "generated_unix": 1792974721,
+  "generated_unix": 1794710965,
   "max_turns": 16,
   "model": "claude-opus-5-5",
   "rows": [
@@ -142,7 +142,7 @@
         {
           "completed": false,
           "stop_reason": "api_error",
-          "task": "time-convert-london"
+          "task": "time-convert-singapore"
         },
         {
           "completed": false,
@@ -184,17 +184,77 @@
     {
       "arm": "lens",
       "completion_rate": 0.9285714285714286,
-      "cost_usd": 1.1977444,
-      "discovery_latency_ms_p50": 4.36335,
+      "cost_usd": 1.2069064,
+      "discovery_latency_ms_p50": 4.1828,
       "episodes": 28,
       "errors": 0,
       "first_pick_accuracy": 0.7777777777777778,
       "incorrect_selections": 4,
-      "mean_input_tokens": 18379.14285714286,
-      "mean_output_tokens": 789.8928571428571,
-      "mean_requests": 5.464285714285714,
-      "mean_tool_schema_tokens_total": 5196.535714285715,
+      "mean_input_tokens": 18578.64285714286,
+      "mean_output_tokens": 802.0714285714286,
+      "mean_requests": 5.535714285714286,
+      "mean_tool_schema_tokens_total": 5264.464285714285,
       "size": 0,
+      "spread": {
+        "complete_runs": 5,
+        "completed": {
+          "max": 26.0,
+          "mean": 25.4,
+          "min": 25.0
+        },
+        "cost_per_task_usd": {
+          "max": 0.043103800000000005,
+          "mean": 0.04007981285714286,
+          "min": 0.03527332857142858
+        },
+        "mean_input_tokens": {
+          "max": 20642.60714285714,
+          "mean": 18778.507142857146,
+          "min": 17774.85714285714
+        },
+        "runs": [
+          {
+            "completed": 26,
+            "cost_per_task_usd": 0.043103800000000005,
+            "episodes": 28,
+            "errors": 0,
+            "mean_input_tokens": 18578.64285714286,
+            "run": 1
+          },
+          {
+            "completed": 25,
+            "cost_per_task_usd": 0.042759200000000004,
+            "episodes": 28,
+            "errors": 0,
+            "mean_input_tokens": 18839.071428571428,
+            "run": 2
+          },
+          {
+            "completed": 25,
+            "cost_per_task_usd": 0.03801679285714286,
+            "episodes": 28,
+            "errors": 0,
+            "mean_input_tokens": 20642.60714285714,
+            "run": 3
+          },
+          {
+            "completed": 26,
+            "cost_per_task_usd": 0.03527332857142858,
+            "episodes": 28,
+            "errors": 0,
+            "mean_input_tokens": 18057.35714285714,
+            "run": 4
+          },
+          {
+            "completed": 25,
+            "cost_per_task_usd": 0.04124594285714286,
+            "episodes": 28,
+            "errors": 0,
+            "mean_input_tokens": 17774.85714285714,
+            "run": 5
+          }
+        ]
+      },
       "tasks": [
         {
           "completed": true,
@@ -319,7 +379,7 @@
         {
           "completed": true,
           "stop_reason": "end_turn",
-          "task": "time-convert-london"
+          "task": "time-convert-singapore"
         },
         {
           "completed": true,
@@ -345,17 +405,77 @@
     {
       "arm": "native",
       "completion_rate": 0.8928571428571429,
-      "cost_usd": 2.5190783999999993,
+      "cost_usd": 2.5104661999999993,
       "discovery_latency_ms_p50": 0.0,
       "episodes": 28,
       "errors": 0,
-      "first_pick_accuracy": 0.7857142857142857,
+      "first_pick_accuracy": 0.8214285714285714,
       "incorrect_selections": 6,
-      "mean_input_tokens": 25478.535714285714,
-      "mean_output_tokens": 640.0357142857143,
+      "mean_input_tokens": 25684.0,
+      "mean_output_tokens": 631.5,
       "mean_requests": 2.75,
       "mean_tool_schema_tokens_total": 1768.25,
       "size": 0,
+      "spread": {
+        "complete_runs": 5,
+        "completed": {
+          "max": 25.0,
+          "mean": 24.2,
+          "min": 23.0
+        },
+        "cost_per_task_usd": {
+          "max": 0.08965950714285711,
+          "mean": 0.054623367142857135,
+          "min": 0.03322282142857143
+        },
+        "mean_input_tokens": {
+          "max": 26417.75,
+          "mean": 25646.985714285714,
+          "min": 24955.785714285714
+        },
+        "runs": [
+          {
+            "completed": 25,
+            "cost_per_task_usd": 0.08965950714285711,
+            "episodes": 28,
+            "errors": 0,
+            "mean_input_tokens": 25684.0,
+            "run": 1
+          },
+          {
+            "completed": 24,
+            "cost_per_task_usd": 0.055932828571428575,
+            "episodes": 28,
+            "errors": 0,
+            "mean_input_tokens": 24955.785714285714,
+            "run": 2
+          },
+          {
+            "completed": 25,
+            "cost_per_task_usd": 0.03322282142857143,
+            "episodes": 28,
+            "errors": 0,
+            "mean_input_tokens": 25313.464285714286,
+            "run": 3
+          },
+          {
+            "completed": 24,
+            "cost_per_task_usd": 0.04816927857142857,
+            "episodes": 28,
+            "errors": 0,
+            "mean_input_tokens": 26417.75,
+            "run": 4
+          },
+          {
+            "completed": 23,
+            "cost_per_task_usd": 0.046132400000000004,
+            "episodes": 28,
+            "errors": 0,
+            "mean_input_tokens": 25863.928571428572,
+            "run": 5
+          }
+        ]
+      },
       "tasks": [
         {
           "completed": true,
@@ -480,7 +600,7 @@
         {
           "completed": true,
           "stop_reason": "end_turn",
-          "task": "time-convert-london"
+          "task": "time-convert-singapore"
         },
         {
           "completed": true,

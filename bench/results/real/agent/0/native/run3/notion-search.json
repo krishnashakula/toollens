@@ -1,0 +1,65 @@
+{
+  "task": "notion-search",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Find the page titled 'Q3 Roadmap' in our Notion workspace.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "filter": "{\"property\": \"object\", \"value\": \"page\"}",
+            "query": "Q3 Roadmap"
+          },
+          "name": "notion__API-post-search"
+        }
+      ],
+      "elapsed_ms": 11437.0,
+      "input_tokens": 44813,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"error\":\"not executed: gateway policy denies notion/API-post-search (denyDestructive (server marks this tool destructive)). Finding a tool does not grant permission to run it.\",\"outcome\":\"denied\"}",
+      "elapsed_ms": 11440.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "notion__API-post-search"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 17603.0,
+      "input_tokens": 66545,
+      "kind": "assistant",
+      "text": "I couldn't find the 'Q3 Roadmap' page because the search was blocked.\n\nI tried Notion's title search (`notion__API-post-search`) with the query \"Q3 Roadmap\", looking only at pages. The gateway rejected the call because its policy blocks any tool the server marks as destructive, and this search tool has that mark. The call never ran, so I have no page ID, URL or details.\n\nThe other Notion tools I can see, like retrieve a page or retrieve a block, need a page or block ID to start from. They can't look a page up by title, so I couldn't search another way.\n\nTo get past this, either:\n- **Send me the page ID or URL**, and I'll look the page up with the retrieve tool. That tool doesn't have the destructive mark, so the policy shouldn't block it.\n- **Ask whoever manages the gateway policy** to allow `notion/API-post-search`. Searching only reads data, so the destructive mark may be wrong."
+    }
+  ],
+  "final_text": "I couldn't find the 'Q3 Roadmap' page because the search was blocked.\n\nI tried Notion's title search (`notion__API-post-search`) with the query \"Q3 Roadmap\", looking only at pages. The gateway rejected the call because its policy blocks any tool the server marks as destructive, and this search tool has that mark. The call never ran, so I have no page ID, URL or details.\n\nThe other Notion tools I can see, like retrieve a page or retrieve a block, need a page or block ID to start from. They can't look a page up by title, so I couldn't search another way.\n\nTo get past this, either:\n- **Send me the page ID or URL**, and I'll look the page up with the retrieve tool. That tool doesn't have the destructive mark, so the policy shouldn't block it.\n- **Ask whoever manages the gateway policy** to allow `notion/API-post-search`. Searching only reads data, so the destructive mark may be wrong.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "denied",
+      "tool": "notion/API-post-search"
+    }
+  ],
+  "metrics": {
+    "completed": false,
+    "requests": 2,
+    "input_tokens": 66545,
+    "output_tokens": 723,
+    "cache_read_tokens": 66531,
+    "cache_write_tokens": 0,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1286,
+    "invocations": 1,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 1,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 17624.638600000002,
+    "cost_usd": 0.027822200000000002
+  }
+}

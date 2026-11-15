@@ -1,0 +1,103 @@
+{
+  "task": "notion-search",
+  "arm": "lens",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Find the page titled 'Q3 Roadmap' in our Notion workspace.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "search Notion pages by title",
+            "limit": 5
+          },
+          "name": "discover_tools"
+        }
+      ],
+      "elapsed_ms": 1014.0,
+      "input_tokens": 1089,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"notion/API-post-search\",\"role\":\"match\",\"summary\":\"Notion | Search by title\\nError Responses:\\n400: Bad request\",\"why\":\"matches search, notion, page, titl\"},{\"id\":\"notion/API-update-a-data-source\",\"role\":\"match\",\"summary\":\"Notion | Update a data source\\nError Responses:\\n400: Bad request\",\"why\":\"matches notion, titl\"},{\"id\":\"aws-documentation/search_table\",\"role\":\"match\",\"summary\":\"Search for specific rows in a large documentation table.\\n\\nUse this tool when you need specific rows from a large documentation table\\n(e.g., …\",\"why\":\"matches search, page, titl\"},{\"id\":\"notion/API-create-a-data-source\",\"role\":\"match\",\"summary\":\"Notion | Create a data source\\nError Responses:\\n400: Bad request\",\"why\":\"matches notion, titl\"},{\"id\":\"supabase/search_docs\",\"role\":\"match\",\"summary\":\"Search the Supabase documentation using GraphQL\",\"why\":\"matches search, page, titl\"}]}",
+      "elapsed_ms": 1029.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "notion/API-post-search"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 1933.0,
+      "input_tokens": 2609,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"annotations\":{\"destructiveHint\":true,\"title\":\"Post Search\"},\"description\":\"Notion | Search by title\\nError Responses:\\n400: Bad request\",\"id\":\"notion/API-post-search\",\"input_schema\":{\"$defs\":{\"blockObjectRequest\":{\"anyOf\":[{\"$ref\":\"#/$defs/paragraphBlockRequest\"},{\"$ref\":\"#/$defs/bulletedListItemBlockRequest\"}]},\"bulletedListItemBlockRequest\":{\"additionalProperties\":false,\"properties\":{\"bulleted_list_item\":{\"additionalProperties\":false,\"properties\":{\"rich_text\":{\"items\":{\"$ref\":\"#/$defs/richTextRequest\"},\"type\":\"array\"}},\"required\":[\"rich_text\"],\"type\":\"object\"},\"type\":{\"enum\":[\"bulleted_list_item\"],\"type\":\"string\"}},\"type\":\"object\"},\"dataSourceIdParentRequest\":{\"additionalProperties\":true,\"properties\":{\"database_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"type\":{\"const\":\"database_id\",\"type\":\"string\"}},\"required\":[\"database_id\"],\"type\":\"object\"},\"movePageParentRequest\":{\"oneOf\":[{\"additionalProperties\":true,\"properties\":{\"page_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"type\":{\"const\":\"page_id\"}},\"required\":[\"type\",\"page_id\"],\"type\":\"object\"},{\"additionalProperties\":true,\"properties\":{\"database_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"type\":{\"const\":\"database_id\"}},\"required\":[\"type\",\"database_id\"],\"type\":\"object\"},{\"additionalProperties\":true,\"properties\":{\"type\":{\"const\":\"workspace\"}},\"required\":[\"type\"],\"type\":\"object\"}]},\"pageIdParentRequest\":{\"additionalProperties\":true,\"properties\":{\"page_id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"page_id\"],\"type\":\"object\"},\"paragraphBlockRequest\":{\"additionalProperties\":false,\"properties\":{\"paragraph\":{\"additionalProperties\":false,\"properties\":{\"rich_text\":{\"items\":{\"$ref\":\"#/$defs/richTextRequest\"},\"type\":\"array\"}},\"required\":[\"rich_text\"],\"type\":\"object\"},\"type\":{\"enum\":[\"paragraph\"],\"type\":\"string\"}},\"type\":\"object\"},\"parentRequest\":{\"oneOf\":[{\"$ref\":\"#/$defs/pageIdParentRequest\"},{\"$ref\":\"#/$defs/dataSourceIdParentRequest\"},{\"additionalProperties\":true,\"properties\":{\"type\":{\"const\":\"workspace\"}},\"required\":[\"type\"],\"type\":\"object\"}]},\"richTextRequest\":{\"additionalProperties\":false,\"properties\":{\"text\":{\"additionalProperties\":false,\"properties\":{\"content\":{\"type\":\"string\"},\"link\":{\"type\":[\"object\",\"null\"]}},\"required\":[\"content\"],\"type\":\"object\"},\"type\":{\"enum\":[\"text\"],\"type\":\"string\"}},\"required\":[\"text\"],\"type\":\"object\"},\"sortObject\":{\"additionalProperties\":true,\"properties\":{\"direction\":{\"enum\":[\"ascending\",\"descending\"],\"type\":\"string\"},\"property\":{\"type\":\"string\"}},\"required\":[\"property\",\"direction\"],\"type\":\"object\"}},\"properties\":{\"filter\":{\"anyOf\":[{\"additionalProperties\":true,\"description\":\"A set of criteria, `value` and `property` keys, that limits the results to either only pages or only data sources. Possible `value` values are `\\\"page\\\"` or `\\\"data_source\\\"`. The only supported `property` value is `\\\"object\\\"`.\",\"properties\":{\"property\":{\"description\":\"The name of the property to filter by. Currently the only property you can filter by is the object type.  Possible values include `object`.   Limitation: Currently the only filter allowed is `object` which will filter by type of object (either `page` or `data_source`)\",\"type\":\"string\"},\"value\":{\"description\":\"The value of the property to filter the results by.  Possible values for object type include `page` or `data_source`.  **Limitation**: Currently the only filter allowed is `object` which will filter by type of object (either `page` or `data_source`)\",\"enum\":[\"page\",\"data_source\"],\"type\":\"string\"}},\"type\":\"object\"},{\"type\":\"string\"}]},\"page_size\":{\"default\":100,\"description\":\"The number of items from the full list to include in the response. Maximum: `100`.\",\"format\":\"int32\",\"type\":\"integer\"},\"query\":{\"description\":\"The text that the API compares page and database titles against.\",\"type\":\"string\"},\"sort\":{\"anyOf\":[{\"additionalProperties\":true,\"description\":\"A set of criteria, `direction` and `timestamp` keys, that orders the results. The **only** supported timestamp value is `\\\"last_edited_time\\\"`. Supported `direction` values are `\\\"ascending\\\"` and `\\\"descending\\\"`. If `sort` is not provided, then the most recently edited results are returned first.\",\"properties\":{\"direction\":{\"description\":\"The direction to sort. Possible values include `ascending` and `descending`.\",\"type\":\"string\"},\"timestamp\":{\"description\":\"The name of the timestamp to sort against. Possible values include `last_edited_time`.\",\"type\":\"string\"}},\"type\":\"object\"},{\"type\":\"string\"}]},\"start_cursor\":{\"description\":\"A `cursor` value returned in a previous response that If supplied, limits the response to results starting after the `cursor`. If not supplied, then the first page of results is returned. Refer to [pagination](https://developers.notion.com/reference/intro#pagination) for more details.\",\"type\":\"string\"}},\"required\":[],\"type\":\"object\"},\"name\":\"API-post-search\",\"permission\":{\"decision\":\"deny\",\"rule\":\"denyDestructive (server marks this tool destructive)\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:02.142Z\",\"last_seen\":\"2026-11-07T05:41:53.482Z\",\"schema_hash\":\"46e902db67afdf31\",\"server\":\"notion\"},\"schema_hash\":\"46e902db67afdf31\",\"server\":\"notion\"}",
+      "elapsed_ms": 1935.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "find or retrieve a Notion page by title, read-only",
+            "limit": 8
+          },
+          "name": "discover_tools"
+        }
+      ],
+      "elapsed_ms": 3329.0,
+      "input_tokens": 6207,
+      "kind": "assistant",
+      "text": "The search tool is denied. Let me check for alternative read-only tools."
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"notion/API-retrieve-page-markdown\",\"role\":\"match\",\"summary\":\"Notion | Retrieve a page as Markdown\\nError Responses:\\n400: Bad request\\n403: The integration lacks the read/update content capability require…\",\"why\":\"matches retriev, notion, page, read\"},{\"id\":\"notion/API-update-page-markdown\",\"role\":\"match\",\"summary\":\"Notion | Update a page's content as Markdown\\nError Responses:\\n400: Bad request\\n403: The integration lacks the read/update content capability…\",\"why\":\"matches find, notion, page, read\"},{\"id\":\"notion/API-post-search\",\"role\":\"match\",\"summary\":\"Notion | Search by title\\nError Responses:\\n400: Bad request\",\"why\":\"matches notion, page, titl\"},{\"id\":\"aws-documentation/read_sections\",\"role\":\"match\",\"summary\":\"Extract specific sections from AWS documentation pages by title.\\n\\nRetrieves a page, converts to markdown, and returns only matching sections…\",\"why\":\"matches retriev, page, titl, read, only\"},{\"id\":\"aws-documentation/recommend\",\"role\":\"match\",\"summary\":\"Get content recommendations for an AWS documentation page.\\n\\n## Usage\\n\\nThis tool provides recommendations for related AWS documentation pages…\",\"why\":\"matches find, page, titl, read\"},{\"id\":\"notion/API-retrieve-a-page-property\",\"role\":\"match\",\"summary\":\"Notion | Retrieve a page property item\\nError Responses:\\n400: Bad request\",\"why\":\"matches retriev, notion, page\"},{\"id\":\"dbt/search_product_docs\",\"role\":\"match\",\"summary\":\"Search the dbt product documentation at docs.getdbt.com for pages matching a query\",\"why\":\"matches find, retriev, page, titl, only\"},{\"id\":\"notion/API-retrieve-a-page\",\"role\":\"match\",\"summary\":\"Notion | Retrieve a page\\nError Responses:\\n400: Bad request\",\"why\":\"matches retriev, notion, page\"}]}",
+      "elapsed_ms": 3335.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 8328.0,
+      "input_tokens": 10606,
+      "kind": "assistant",
+      "text": "I couldn't find the 'Q3 Roadmap' page because the gateway blocked the search.\n\n- **Search is blocked:** The only Notion tool that finds pages by title is `notion/API-post-search`. The gateway's permission check marks it as **deny**. The rule is \"denyDestructive (server marks this tool destructive)\": the Notion server labels the tool as destructive, so the policy blocks it, even though a search only reads. I didn't run it, because the gateway would have rejected the call.\n- **No other way to find it:** The other Notion tools that can read pages (`API-retrieve-a-page`, `API-retrieve-page-markdown`, `API-retrieve-a-page-property`) all need a page ID, and I have no permitted way to look one up by title.\n\nTo go further, you can either:\n1. Give me the page ID or URL of 'Q3 Roadmap', and I'll fetch it with one of the read tools above, or\n2. Ask the gateway admin to allow `notion/API-post-search` (for example, an exception to the destructive-tool rule), since searching doesn't change anything."
+    }
+  ],
+  "final_text": "I couldn't find the 'Q3 Roadmap' page because the gateway blocked the search.\n\n- **Search is blocked:** The only Notion tool that finds pages by title is `notion/API-post-search`. The gateway's permission check marks it as **deny**. The rule is \"denyDestructive (server marks this tool destructive)\": the Notion server labels the tool as destructive, so the policy blocks it, even though a search only reads. I didn't run it, because the gateway would have rejected the call.\n- **No other way to find it:** The other Notion tools that can read pages (`API-retrieve-a-page`, `API-retrieve-page-markdown`, `API-retrieve-a-page-property`) all need a page ID, and I have no permitted way to look one up by title.\n\nTo go further, you can either:\n1. Give me the page ID or URL of 'Q3 Roadmap', and I'll fetch it with one of the read tools above, or\n2. Ask the gateway admin to allow `notion/API-post-search` (for example, an exception to the destructive-tool rule), since searching doesn't change anything.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [],
+  "metrics": {
+    "completed": false,
+    "requests": 4,
+    "input_tokens": 10606,
+    "output_tokens": 679,
+    "cache_read_tokens": 6199,
+    "cache_write_tokens": 4397,
+    "tool_schema_tokens_per_request": 951,
+    "tool_schema_tokens_total": 3804,
+    "invocations": 0,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 2,
+    "discovery_latency_ms_mean": 3.1079500000000007,
+    "first_pick_correct": null,
+    "wall_ms": 8328.0381,
+    "cost_usd": 0.036844800000000004
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "task": "azure-devops-build-log",
+  "arm": "lens",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Get the log of build 4521 in the Azure DevOps project Platform.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "get Azure DevOps build log by build id"
+          },
+          "name": "discover_tools"
+        }
+      ],
+      "elapsed_ms": 1902.0,
+      "input_tokens": 1086,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"azure-devops/testplan_show_test_results_from_build_id\",\"role\":\"match\",\"summary\":\"Gets a list of test results for a given project and build ID\",\"why\":\"matches get, azur, dev, ops, build, id\"},{\"id\":\"azure-devops/work_iteration_write\",\"role\":\"match\",\"summary\":\"Create or assign iterations in an Azure DevOps project\",\"why\":\"matches azur, dev, ops, id\"},{\"id\":\"azure-devops/pipelines_build_log\",\"role\":\"match\",\"summary\":\"Retrieve build log data for a project\",\"why\":\"matches get, azur, build, log, build, id\"},{\"id\":\"azure-devops/work_capacity_write\",\"role\":\"match\",\"summary\":\"Update the team capacity of a team member for a specific iteration in a project\",\"why\":\"matches azur, dev, ops, id\"},{\"id\":\"azure-devops/advsec_get_alert_details\",\"role\":\"match\",\"summary\":\"Get detailed information about a specific Advanced Security alert\",\"why\":\"matches get, azur, dev, ops, id\"},{\"id\":\"azure-devops/core_list_project_teams\",\"role\":\"match\",\"summary\":\"Retrieve a list of teams for an Azure DevOps project\",\"why\":\"matches azur, dev, ops, id\"},{\"id\":\"azure-devops/core_get_identity_ids\",\"role\":\"match\",\"summary\":\"Retrieve Azure DevOps identity IDs for a provided search filter\",\"why\":\"matches get, azur, dev, ops\"},{\"id\":\"azure-devops/work\",\"role\":\"match\",\"summary\":\"Retrieve work-related data for a project or team\",\"why\":\"matches get, azur, dev, ops, id\"}]}",
+      "elapsed_ms": 1908.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "azure-devops/pipelines_build_log"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 3577.0,
+      "input_tokens": 2786,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"annotations\":{\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":true,\"readOnlyHint\":true},\"description\":\"Retrieve build log data for a project. Use the action parameter to specify the operation.\",\"id\":\"azure-devops/pipelines_build_log\",\"input_schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"additionalProperties\":false,\"properties\":{\"action\":{\"description\":\"The action to perform. Options: list (list available logs for a build), get_content (get the text content of a specific log by ID).\",\"enum\":[\"list\",\"get_content\"],\"type\":\"string\"},\"buildId\":{\"description\":\"ID of the build. Required for all actions.\",\"minimum\":1,\"type\":\"number\"},\"endLine\":{\"description\":\"Ending line number for the log content, defaults to end of log. Used for: get_content.\",\"type\":\"number\"},\"logId\":{\"description\":\"ID of the log to retrieve. Required for: get_content.\",\"minimum\":1,\"type\":\"number\"},\"project\":{\"description\":\"Project ID or name.\",\"type\":\"string\"},\"startLine\":{\"description\":\"Starting line number for the log content, defaults to 0. Used for: get_content.\",\"type\":\"number\"}},\"required\":[\"action\",\"project\",\"buildId\"],\"type\":\"object\"},\"name\":\"pipelines_build_log\",\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:30:27.031Z\",\"last_seen\":\"2026-11-15T01:55:29.760Z\",\"schema_hash\":\"02152dbc301db072\",\"server\":\"azure-devops\"},\"schema_hash\":\"02152dbc301db072\",\"server\":\"azure-devops\"}",
+      "elapsed_ms": 3577.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "action": "list",
+              "buildId": 4521,
+              "project": "Platform"
+            },
+            "tool_id": "azure-devops/pipelines_build_log"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 5435.0,
+      "input_tokens": 5127,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"error\":\"azure-devops/pipelines_build_log timed out after 30s (cancelled)\",\"outcome\":\"failed\"}",
+      "elapsed_ms": 38615.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "action": "list",
+              "buildId": 4521,
+              "project": "Platform"
+            },
+            "tool_id": "azure-devops/pipelines_build_log"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 40499.0,
+      "input_tokens": 7634,
+      "kind": "assistant",
+      "text": "Retrying once."
+    },
+    {
+      "content": "{\"error\":\"azure-devops/pipelines_build_log timed out after 30s (cancelled)\",\"outcome\":\"failed\"}",
+      "elapsed_ms": 73941.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "action": "get_content",
+              "buildId": 4521,
+              "logId": 1,
+              "project": "Platform"
+            },
+            "tool_id": "azure-devops/pipelines_build_log"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 76328.0,
+      "input_tokens": 10314,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"error\":\"azure-devops/pipelines_build_log timed out after 30s (cancelled)\",\"outcome\":\"failed\"}",
+      "elapsed_ms": 109881.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 113315.0,
+      "input_tokens": 13197,
+      "kind": "assistant",
+      "text": "I couldn't get the log for build 4521 in the Platform project. The Azure DevOps server isn't responding.\n\nThe tool for this is `azure-devops/pipelines_build_log`, and the gateway allows it, so permissions aren't the problem. I tried it three times and each call timed out after 30 seconds and was cancelled:\n1. Listing the logs available for build 4521 (`action: list`) timed out.\n2. Retrying the same request timed out again.\n3. Asking directly for log ID 1 (`action: get_content`) also timed out.\n\nNo log data came back, so I can't tell you anything about what the log contains. The Azure DevOps server or the connection to it is probably slow or down. Please try again in a few minutes. If it keeps timing out, the Azure DevOps integration probably needs checking."
+    }
+  ],
+  "final_text": "I couldn't get the log for build 4521 in the Platform project. The Azure DevOps server isn't responding.\n\nThe tool for this is `azure-devops/pipelines_build_log`, and the gateway allows it, so permissions aren't the problem. I tried it three times and each call timed out after 30 seconds and was cancelled:\n1. Listing the logs available for build 4521 (`action: list`) timed out.\n2. Retrying the same request timed out again.\n3. Asking directly for log ID 1 (`action: get_content`) also timed out.\n\nNo log data came back, so I can't tell you anything about what the log contains. The Azure DevOps server or the connection to it is probably slow or down. Please try again in a few minutes. If it keeps timing out, the Azure DevOps integration probably needs checking.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "failed",
+      "tool": "azure-devops/pipelines_build_log"
+    },
+    {
+      "outcome": "failed",
+      "tool": "azure-devops/pipelines_build_log"
+    },
+    {
+      "outcome": "failed",
+      "tool": "azure-devops/pipelines_build_log"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 6,
+    "input_tokens": 13197,
+    "output_tokens": 768,
+    "cache_read_tokens": 10302,
+    "cache_write_tokens": 2881,
+    "tool_schema_tokens_per_request": 951,
+    "tool_schema_tokens_total": 5706,
+    "invocations": 3,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 1,
+    "discovery_latency_ms_mean": 4.9651,
+    "first_pick_correct": true,
+    "wall_ms": 113315.07220000001,
+    "cost_usd": 0.031881400000000004
+  }
+}

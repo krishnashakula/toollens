@@ -134,6 +134,8 @@ PYPI = [
 # Launch arguments known from each server's README; everything else is learned from failures.
 OVERRIDES = {
     "@modelcontextprotocol/server-filesystem": {"args": ["/workspace"]},
+    # Its default data file is inside the npx cache, the one volume every container shares.
+    "@modelcontextprotocol/server-memory": {"env": {"MEMORY_FILE_PATH": "/tmp/memory.jsonl"}},
     "mcp-server-git": {"args": ["--repository", "/workspace/repo"]},
     "@azure/mcp": {"args": ["server", "start"]},
     "@stripe/mcp": {"args": ["--tools=all", "--api-key=sk_test_dummy"]},

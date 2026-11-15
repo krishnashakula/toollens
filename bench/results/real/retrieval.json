@@ -1,17 +1,17 @@
 {
-  "generated_unix": 1792972004,
+  "generated_unix": 1794710651,
   "limit": 8,
   "reps": 5,
   "sizes": [
     {
       "modes": [
         {
-          "complete_rate": 0.6785714285714286,
+          "complete_rate": 0.6428571428571429,
           "deps": false,
-          "latency_p50_ms": 2.1819,
-          "latency_p95_ms": 4.5760000000000005,
+          "latency_p50_ms": 1.4617,
+          "latency_p95_ms": 3.2942,
           "mode": "keyword",
-          "recall_mean": 0.7502125850340136,
+          "recall_mean": 0.7144982993197279,
           "tasks": [
             {
               "missing": [],
@@ -29,19 +29,21 @@
               "task": "time-tokyo"
             },
             {
-              "missing": [],
-              "recall": 1.0,
+              "missing": [
+                "time/convert_time"
+              ],
+              "recall": 0.0,
               "returned": [
-                "time/get_current_time",
-                "time/convert_time",
                 "aws-sagemaker-ai/update_hp_cluster",
                 "aws-dataprocessing/manage_aws_glue_crawler_management",
-                "mailgun/get_metrics_summary",
                 "aws-cost-explorer/get_today_date",
                 "contentful/cancel_scheduled_release",
-                "twilio/TwilioApiV2010--ListUsageRecordToday"
+                "twilio/TwilioApiV2010--ListUsageRecordToday",
+                "mailgun/post-v3-domain-messages",
+                "playwright/browser_wait_for",
+                "aws-billing-cost-management/cost-anomaly"
               ],
-              "task": "time-convert-london"
+              "task": "time-convert-singapore"
             },
             {
               "missing": [],
@@ -463,12 +465,12 @@
           ]
         },
         {
-          "complete_rate": 0.6785714285714286,
+          "complete_rate": 0.6428571428571429,
           "deps": true,
-          "latency_p50_ms": 1.716,
-          "latency_p95_ms": 3.8365,
+          "latency_p50_ms": 1.3069,
+          "latency_p95_ms": 2.3944,
           "mode": "keyword",
-          "recall_mean": 0.7546768707482993,
+          "recall_mean": 0.7189625850340136,
           "tasks": [
             {
               "missing": [],
@@ -486,19 +488,21 @@
               "task": "time-tokyo"
             },
             {
-              "missing": [],
-              "recall": 1.0,
+              "missing": [
+                "time/convert_time"
+              ],
+              "recall": 0.0,
               "returned": [
-                "time/get_current_time",
-                "time/convert_time",
                 "aws-sagemaker-ai/update_hp_cluster",
                 "aws-dataprocessing/manage_aws_glue_crawler_management",
-                "mailgun/get_metrics_summary",
                 "aws-cost-explorer/get_today_date",
                 "contentful/cancel_scheduled_release",
-                "twilio/TwilioApiV2010--ListUsageRecordToday"
+                "twilio/TwilioApiV2010--ListUsageRecordToday",
+                "mailgun/post-v3-domain-messages",
+                "playwright/browser_wait_for",
+                "aws-billing-cost-management/cost-anomaly"
               ],
-              "task": "time-convert-london"
+              "task": "time-convert-singapore"
             },
             {
               "missing": [],
@@ -921,8 +925,8 @@
         {
           "complete_rate": 0.2857142857142857,
           "deps": false,
-          "latency_p50_ms": 29.5599,
-          "latency_p95_ms": 42.4212,
+          "latency_p50_ms": 25.483900000000002,
+          "latency_p95_ms": 32.9211,
           "mode": "semantic",
           "recall_mean": 0.3125,
           "tasks": [
@@ -949,14 +953,14 @@
               "returned": [
                 "contentful/cancel_scheduled_release",
                 "twilio/TwilioApiV2010--FetchCall",
-                "twilio/TwilioApiV2010--UpdateCall",
                 "paypal/list_transactions",
+                "twilio/TwilioApiV2010--UpdateCall",
                 "postman/syncSpecWithCollection",
                 "digitalocean/uptimecheck-get",
                 "digitalocean/uptimecheck-alert-get",
-                "twilio/TwilioApiV2010--CreateCallRecording"
+                "digitalocean/uptimecheck-update"
               ],
-              "task": "time-convert-london"
+              "task": "time-convert-singapore"
             },
             {
               "missing": [
@@ -1407,8 +1411,8 @@
         {
           "complete_rate": 0.25,
           "deps": true,
-          "latency_p50_ms": 37.1422,
-          "latency_p95_ms": 49.1409,
+          "latency_p50_ms": 25.5435,
+          "latency_p95_ms": 30.256700000000002,
           "mode": "semantic",
           "recall_mean": 0.2767857142857143,
           "tasks": [
@@ -1435,14 +1439,14 @@
               "returned": [
                 "contentful/cancel_scheduled_release",
                 "twilio/TwilioApiV2010--FetchCall",
-                "twilio/TwilioApiV2010--UpdateCall",
                 "paypal/list_transactions",
+                "twilio/TwilioApiV2010--UpdateCall",
                 "postman/syncSpecWithCollection",
                 "digitalocean/uptimecheck-get",
                 "digitalocean/uptimecheck-alert-get",
-                "twilio/TwilioApiV2010--CreateCallRecording"
+                "digitalocean/uptimecheck-update"
               ],
-              "task": "time-convert-london"
+              "task": "time-convert-singapore"
             },
             {
               "missing": [
@@ -1895,8 +1899,8 @@
         {
           "complete_rate": 0.4642857142857143,
           "deps": false,
-          "latency_p50_ms": 39.142700000000005,
-          "latency_p95_ms": 53.5541,
+          "latency_p50_ms": 29.476599999999998,
+          "latency_p95_ms": 33.5963,
           "mode": "hybrid",
           "recall_mean": 0.5146683673469388,
           "tasks": [
@@ -1923,14 +1927,14 @@
               "returned": [
                 "contentful/cancel_scheduled_release",
                 "aws-cost-explorer/get_today_date",
-                "time/get_current_time",
-                "twilio/TwilioApiV2010--CreateCall",
                 "twilio/TwilioApiV2010--ListCall",
-                "context7/query-docs",
+                "twilio/TwilioApiV2010--CreateCall",
                 "twilio/TwilioApiV2010--UpdateCall",
-                "twilio/TwilioApiV2010--ListUsageRecordToday"
+                "context7/query-docs",
+                "twilio/TwilioApiV2010--ListUsageRecordToday",
+                "twilio/TwilioApiV2010--FetchCall"
               ],
-              "task": "time-convert-london"
+              "task": "time-convert-singapore"
             },
             {
               "missing": [
@@ -2366,8 +2370,8 @@
         {
           "complete_rate": 0.4642857142857143,
           "deps": true,
-          "latency_p50_ms": 35.54,
-          "latency_p95_ms": 49.5216,
+          "latency_p50_ms": 31.313100000000002,
+          "latency_p95_ms": 36.519299999999994,
           "mode": "hybrid",
           "recall_mean": 0.5191326530612245,
           "tasks": [
@@ -2394,14 +2398,14 @@
               "returned": [
                 "contentful/cancel_scheduled_release",
                 "aws-cost-explorer/get_today_date",
-                "time/get_current_time",
-                "twilio/TwilioApiV2010--CreateCall",
                 "twilio/TwilioApiV2010--ListCall",
-                "context7/query-docs",
+                "twilio/TwilioApiV2010--CreateCall",
                 "twilio/TwilioApiV2010--UpdateCall",
-                "twilio/TwilioApiV2010--ListUsageRecordToday"
+                "context7/query-docs",
+                "twilio/TwilioApiV2010--ListUsageRecordToday",
+                "twilio/TwilioApiV2010--FetchCall"
               ],
-              "task": "time-convert-london"
+              "task": "time-convert-singapore"
             },
             {
               "missing": [

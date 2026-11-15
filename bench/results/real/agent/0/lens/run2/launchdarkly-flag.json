@@ -1,0 +1,212 @@
+{
+  "task": "launchdarkly-flag",
+  "arm": "lens",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Is the LaunchDarkly feature flag new-checkout turned on in production?",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "get LaunchDarkly feature flag status in an environment",
+            "limit": 5
+          },
+          "name": "discover_tools"
+        }
+      ],
+      "elapsed_ms": 1078.0,
+      "input_tokens": 1088,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"launchdarkly/get-audit-log-entries\",\"role\":\"match\",\"summary\":\"Fetches audit log entries for a LaunchDarkly account\",\"why\":\"matches get, launch, darkly, flag, environ\"},{\"id\":\"launchdarkly/get-flag-status-across-environments\",\"role\":\"match\",\"summary\":\"Returns lifecycle status (new, active, inactive, launched) based on actual usage patterns, evaluation counts, and configuration stability\",\"why\":\"matches get, launch, flag, status, environ\"},{\"id\":\"launchdarkly/get-feature-flag\",\"role\":\"match\",\"summary\":\"Fetches the full configuration for a specific feature flag, including environments, variations, and targeting rules\",\"why\":\"matches get, feat, flag, environ\"},{\"id\":\"launchdarkly/list-feature-flags\",\"role\":\"match\",\"summary\":\"Retrieves all feature flags within a project, including metadata and targeting rules\",\"why\":\"matches feat, flag, environ\"},{\"id\":\"growthbook/growthbook_read_skill\",\"role\":\"match\",\"summary\":\"Return the full markdown content of a GrowthBook skill by path\",\"why\":\"matches get, feat, flag\"}]}",
+      "elapsed_ms": 1081.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "launchdarkly/get-feature-flag"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 1972.0,
+      "input_tokens": 2669,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"description\":\"Fetches the full configuration for a specific feature flag, including environments, variations, and targeting rules. Useful for agents auditing or managing specific feature toggles in a detailed, contextual manner.\\n\",\"id\":\"launchdarkly/get-feature-flag\",\"input_schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"additionalProperties\":false,\"properties\":{\"request\":{\"additionalProperties\":false,\"properties\":{\"env\":{\"type\":\"string\"},\"expand\":{\"type\":\"string\"},\"featureFlagKey\":{\"type\":\"string\"},\"projectKey\":{\"type\":\"string\"}},\"required\":[\"projectKey\",\"featureFlagKey\"],\"type\":\"object\"}},\"required\":[\"request\"],\"type\":\"object\"},\"name\":\"get-feature-flag\",\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:30:27.484Z\",\"last_seen\":\"2026-11-07T05:41:53.417Z\",\"schema_hash\":\"8fffe1423f297415\",\"server\":\"launchdarkly\"},\"schema_hash\":\"8fffe1423f297415\",\"server\":\"launchdarkly\"}",
+      "elapsed_ms": 1984.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "request": {
+                "env": "production",
+                "featureFlagKey": "new-checkout",
+                "projectKey": "default"
+              }
+            },
+            "tool_id": "launchdarkly/get-feature-flag"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 3619.0,
+      "input_tokens": 4730,
+      "kind": "assistant",
+      "text": "Need the project key. Let me try \"default\"."
+    },
+    {
+      "content": "Invalid account ID header",
+      "elapsed_ms": 7151.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "list LaunchDarkly projects",
+            "limit": 5
+          },
+          "name": "discover_tools"
+        },
+        {
+          "input": {
+            "arguments": {
+              "request": {
+                "featureFlagKey": "new-checkout",
+                "projectKey": "default"
+              }
+            },
+            "tool_id": "launchdarkly/get-feature-flag"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 9475.0,
+      "input_tokens": 6950,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"launchdarkly/get-audit-log-entries\",\"role\":\"match\",\"summary\":\"Fetches audit log entries for a LaunchDarkly account\",\"why\":\"matches launch, darkly, project\"},{\"id\":\"puppeteer/puppeteer_navigate\",\"role\":\"match\",\"summary\":\"Navigate to a URL\",\"why\":\"matches launch\"},{\"id\":\"analytics/list_property_annotations\",\"role\":\"match\",\"summary\":\"Returns annotations for a property.\\n\\nAnnotations are a feature that allows you to leave notes on Google Analytics for specific dates or peri…\",\"why\":\"matches list, launch\"},{\"id\":\"supabase/list_projects\",\"role\":\"match\",\"summary\":\"Lists all Supabase projects for the user\",\"why\":\"matches list, project\"},{\"id\":\"launchdarkly/get-flag-status-across-environments\",\"role\":\"match\",\"summary\":\"Returns lifecycle status (new, active, inactive, launched) based on actual usage patterns, evaluation counts, and configuration stability\",\"why\":\"matches launch\"}]}",
+      "elapsed_ms": 9481.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "content": "Invalid account ID header",
+      "elapsed_ms": 9764.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "launchdarkly/list-feature-flags"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 11065.0,
+      "input_tokens": 9824,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"description\":\"Retrieves all feature flags within a project, including metadata and targeting rules. Enables AI agents to enumerate existing flags for inspection, configuration analysis, or generating flag usage reports across environments.\\n\",\"id\":\"launchdarkly/list-feature-flags\",\"input_schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"additionalProperties\":false,\"properties\":{\"request\":{\"additionalProperties\":false,\"properties\":{\"archived\":{\"type\":\"boolean\"},\"compare\":{\"type\":\"boolean\"},\"env\":{\"type\":\"string\"},\"expand\":{\"type\":\"string\"},\"filter\":{\"type\":\"string\"},\"limit\":{\"type\":\"integer\"},\"offset\":{\"type\":\"integer\"},\"projectKey\":{\"type\":\"string\"},\"sort\":{\"type\":\"string\"},\"summary\":{\"type\":\"boolean\"},\"tag\":{\"type\":\"string\"}},\"required\":[\"projectKey\"],\"type\":\"object\"}},\"required\":[\"request\"],\"type\":\"object\"},\"name\":\"list-feature-flags\",\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:30:27.483Z\",\"last_seen\":\"2026-11-07T05:41:53.417Z\",\"schema_hash\":\"9386e96f66593d42\",\"server\":\"launchdarkly\"},\"schema_hash\":\"9386e96f66593d42\",\"server\":\"launchdarkly\"}",
+      "elapsed_ms": 11068.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "request": {
+                "env": "production",
+                "filter": "query:new-checkout",
+                "projectKey": "default"
+              }
+            },
+            "tool_id": "launchdarkly/list-feature-flags"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 12525.0,
+      "input_tokens": 13287,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Invalid account ID header",
+      "elapsed_ms": 12641.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 17045.0,
+      "input_tokens": 16892,
+      "kind": "assistant",
+      "text": "I couldn't find out whether `new-checkout` is on in production. Every call to LaunchDarkly failed before returning any flag data.\n\n**What I tried:**\n- `launchdarkly/get-feature-flag` for flag `new-checkout` in the `production` environment, and again without naming an environment.\n- `launchdarkly/list-feature-flags`, filtered on `new-checkout` in `production`.\n\n**Why it failed:** All three calls came back with `Invalid account ID header`. The gateway allowed the calls, so this isn't a permissions block. The error points to a setup problem on the LaunchDarkly server, most likely a missing or wrong account ID or API credential.\n\n**Another thing to check:** I don't know Acme's LaunchDarkly project key, so I guessed `default`. That probably isn't what caused this particular error, but it should be confirmed.\n\n**Next steps:**\n1. Get the LaunchDarkly server's account ID and API credentials fixed, then rerun the lookup. If you tell me the right project key, I'll use that too.\n2. In the meantime, you can check the flag yourself in the LaunchDarkly UI: open `new-checkout` and look at the Production environment."
+    }
+  ],
+  "final_text": "I couldn't find out whether `new-checkout` is on in production. Every call to LaunchDarkly failed before returning any flag data.\n\n**What I tried:**\n- `launchdarkly/get-feature-flag` for flag `new-checkout` in the `production` environment, and again without naming an environment.\n- `launchdarkly/list-feature-flags`, filtered on `new-checkout` in `production`.\n\n**Why it failed:** All three calls came back with `Invalid account ID header`. The gateway allowed the calls, so this isn't a permissions block. The error points to a setup problem on the LaunchDarkly server, most likely a missing or wrong account ID or API credential.\n\n**Another thing to check:** I don't know Acme's LaunchDarkly project key, so I guessed `default`. That probably isn't what caused this particular error, but it should be confirmed.\n\n**Next steps:**\n1. Get the LaunchDarkly server's account ID and API credentials fixed, then rerun the lookup. If you tell me the right project key, I'll use that too.\n2. In the meantime, you can check the flag yourself in the LaunchDarkly UI: open `new-checkout` and look at the Production environment.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "tool_error",
+      "tool": "launchdarkly/get-feature-flag"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "launchdarkly/get-feature-flag"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "launchdarkly/list-feature-flags"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 7,
+    "input_tokens": 16892,
+    "output_tokens": 1147,
+    "cache_read_tokens": 13273,
+    "cache_write_tokens": 3603,
+    "tool_schema_tokens_per_request": 951,
+    "tool_schema_tokens_total": 6657,
+    "invocations": 3,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 2,
+    "discovery_latency_ms_mean": 3.9044499999999998,
+    "first_pick_correct": true,
+    "wall_ms": 17044.9811,
+    "cost_usd": 0.0436736
+  }
+}

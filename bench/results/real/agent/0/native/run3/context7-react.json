@@ -1,0 +1,92 @@
+{
+  "task": "context7-react",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Use Context7 to pull up the current React documentation for the useEffect hook.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "libraryName": "React",
+            "query": "useEffect hook documentation"
+          },
+          "name": "context7__resolve-library-id"
+        }
+      ],
+      "elapsed_ms": 6331.0,
+      "input_tokens": 4740,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Available Libraries:\n\n- Title: React\n- Context7-compatible library ID: /reactjs/react.dev\n- Description: React.dev is the official documentation website for React, a JavaScript library for building user interfaces, providing guides, API references, and tutorials.\n- Code Snippets: 5029\n- Source Reputation: High\n- Benchmark Score: 81.75\n- Versions: __branch__v18, __branch__v17.0.2\n----------\n- Title: React\n- Context7-compatible library ID: /react/react\n- Description: React is a JavaScript library for building user interfaces from components and hooks, with react-dom for browser and server rendering and React DevTools for inspecting component trees.\n- Code Snippets: 5514\n- Source Reputation: High\n- Benchmark Score: 49\n- Versions: v18.2.0, v19.2.8, v18.3.1, v19.3.0, v19.1.0, v19.2.7, v19.3.1\n----------\n- Title: React\n- Context7-compatible library ID: /websites/react_dev\n- Description: React is a JavaScript library for building user interfaces. It allows developers to create interactive web and native applications using reusable components, enabling efficient and scalable UI development.\n- Code Snippets: 5636\n- Source Reputation: High\n- Benchmark Score: 76.37\n----------\n- Title: React\n- Context7-compatible library ID: /websites/react_dev_reference\n- Description: React is a JavaScript library for building user interfaces with reusable components, hooks, and APIs for managing state and side effects.\n- Code Snippets: 3094\n- Source Reputation: High\n- Benchmark Score: 77.1\n----------\n- Title: React\n- Context7-compatible library ID: /websites/react_dev_reference_react\n- Description: React is a JavaScript library for building user interfaces using reusable components with reactive data binding and server-side rendering capabilities.\n- Code Snippets: 1039\n- Source Reputation: High\n- Benchmark Score: 80.43",
+      "elapsed_ms": 9714.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "context7__resolve-library-id"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "language": "JavaScript",
+            "libraryId": "/reactjs/react.dev",
+            "query": "useEffect hook API reference: signature, dependencies, cleanup function"
+          },
+          "name": "context7__query-docs"
+        }
+      ],
+      "elapsed_ms": 12340.0,
+      "input_tokens": 9457,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "### useEffect(setup, dependencies?)\n\nSource: https://github.com/reactjs/react.dev/blob/main/src/content/reference/react/useEffect.md\n\nuseEffect is a React Hook that lets you synchronize a component with an external system. Call it at the top level of your component to declare an Effect.\n\n```APIDOC\n## useEffect(setup, dependencies?)\n\n### Description\n`useEffect` is a React Hook that lets you synchronize a component with an external system. Call `useEffect` at the top level of your component to declare an Effect.\n\n### Method\nHook\n\n### Parameters\n- **setup** (function) - Required - The function with your Effect's logic. Your setup function may also optionally return a cleanup function. When your component commits, React will run your setup function. After every commit with changed dependencies, React will first run the cleanup function (if you provided it) with the old values, and then run your setup function with the new values. After your component is removed from the DOM, React will run your cleanup function.\n- **dependencies** (array) - Optional - The list of all reactive values referenced inside of the `setup` code. Reactive values include props, state, and all the variables and functions declared directly inside your component body. If your linter is configured for React, it will verify that every reactive value is correctly specified as a dependency. The list of dependencies must have a constant number of items and be written inline like `[dep1, dep2, dep3]`. React will compare each dependency with its previous value using the `Object.is` comparison. If you omit this argument, your Effect will re-run after every commit of the component.\n\n### Returns\n`useEffect` returns `undefined`.\n\n### Caveats\n- `useEffect` is a Hook, so you can only call it at the top level of your component or your own Hooks. You can't call it inside loops or conditions. If you need that, extract a new component and move the state into it.\n- If you're not trying to synchronize with some external system, you probably don't need an Effect.\n- When Strict Mode is on, React will run one extra development-only setup+cleanup cycle before the first real setup. This is a stress-test that ensures that your cleanup logic \"mirrors\" your setup logic and that it stops or undoes whatever the setup is doing. If this causes a problem, implement the cleanup function.\n- If some of your dependencies are objects or functions defined inside the component, there is a risk that they will cause the Effect to re-run more often than needed. To fix this, remove unnecessary object and function dependencies. You can also extract state updates and non-reactive logic outside of your Effect.\n- If your Effect wasn't caused by an interaction (like a click), React will generally let the browser paint the updated screen first before running your Effect. If your Effect is doing something visual (for example, positioning a tooltip), and the delay is noticeable (for example, it flickers), replace `useEffect` with `useLayoutEffect`.\n- If your Effect is caused by an interaction (like a click), React may run your Effect before the browser paints the updated screen. This ensures that the result of the Effect can be observed by the event system. Usually, this works as expected. However, if you must defer the work until after paint, such as an `alert()`, you can use `setTimeout`. See reactwg/react-18/128 for more information.\n- Even if your Effect was caused by an interaction (like a click), React may allow the browser to repaint the screen before processing the state updates inside your Effect. Usually, this works as expected. However, if you must block the browser from repainting the screen, you need to replace `useEffect` with `useLayoutEffect`.\n- Effects only run on the client. They don't run during server rendering.\n\n### Example\n```js\nimport { useState, useEffect } from 'react';\nimport { createConnection } from './chat.js';\n\nfunction ChatRoom({ roomId }) {\n  const [serverUrl, setServerUrl] = useState('https://localhost:1234');\n\n  useEffect(() => {\n    const connection = createConnection(serverUrl, roomId);\n    connection.connect();\n    return () => {\n      connection.disconnect();\n    };\n  }, [serverUrl, roomId]);\n  // ...\n}\n```\n```\n\n--------------------------------\n\n### useEffect > Reference > `useEffect(setup, dependencies?)` > Parameters\n\nSource: https://github.com/reactjs/react.dev/blob/main/src/content/reference/react/useEffect.md\n\n* `setup`: The function with your Effect's logic. Your setup function may also optionally return a *cleanup* function. When your [component commits](/learn/render-and-commit#step-3-react-commits-changes-to-the-dom), React will run your setup function. After every commit with changed dependencies, React will first run the cleanup function (if you provided it) with the old values, and then run your setup function with the new values. After your component is removed from the DOM, React will run your cleanup function.\n\n* **optional** `dependencies`: The list of all reactive values referenced inside of the `setup` code. Reactive values include props, state, and all the variables and functions declared directly inside your component body. If your linter is [configured for React](/learn/editor-setup#linting), it will verify that every reactive value is correctly specified as a dependency. The list of dependencies must have a constant number of items and be written inline like `[dep1, dep2, dep3]`. React will compare each dependency with its previous value using the [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is) comparison. If you omit this argument, your Effect will re-run after every commit of the component. [See the difference between passing an array of dependencies, an empty array, and no dependencies at all.](#examples-dependencies)\n\n--------------------------------\n\n### Connect to an external system with useEffect\n\nSource: https://github.com/reactjs/react.dev/blob/main/src/content/reference/react/useEffect.md\n\nCall useEffect at the top level of your component to connect to an external system. Pass a setup function that connects and returns a cleanup function that disconnects, plus a dependency array with every value used inside those functions. React runs setup on mount, cleanup then setup when dependencies change, and cleanup on unmount; in development it runs setup and cleanup one extra time before setup.\n\n```js\nimport { useState, useEffect } from 'react';\nimport { createConnection } from './chat.js';\n\nfunction ChatRoom({ roomId }) {\n  const [serverUrl, setServerUrl] = useState('https://localhost:1234');\n\n  useEffect(() => {\n  \tconst connection = createConnection(serverUrl, roomId);\n    connection.connect();\n  \treturn () => {\n      connection.disconnect();\n  \t};\n  }, [serverUrl, roomId]);\n  // ...\n}\n```\n\n--------------------------------\n\n### useEffect(setup, dependencies?) signature\n\nSource: https://github.com/reactjs/react.dev/blob/main/src/content/reference/react/useEffect.md\n\nBasic signature of the useEffect Hook for synchronizing a component with an external system.\n\n```js\nuseEffect(setup, dependencies?)\n```\n\n--------------------------------\n\n### Connect to a chat server with useEffect and cleanup\n\nSource: https://github.com/reactjs/react.dev/blob/main/src/content/learn/lifecycle-of-reactive-effects.md\n\nUse this Effect to synchronize a component with a chat server. The Effect body starts the connection, and the returned cleanup function stops it. The dependency array [roomId] causes re-synchronization when roomId changes.\n\n```js\nconst serverUrl = 'https://localhost:1234';\n\nfunction ChatRoom({ roomId }) {\n  useEffect(() => {\n    const connection = createConnection(serverUrl, roomId);\n    connection.connect();\n    return () => {\n      connection.disconnect();\n    };\n  }, [roomId]);\n  // ...\n}\n```",
+      "elapsed_ms": 13174.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "context7__query-docs"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 20671.0,
+      "input_tokens": 16868,
+      "kind": "assistant",
+      "text": "I looked up React in Context7, which returned the library ID `/reactjs/react.dev` (the official react.dev docs, High reputation). I then pulled the `useEffect` reference from `src/content/reference/react/useEffect.md`. Here's what the current docs say:\n\n**Signature:** `useEffect(setup, dependencies?)`. It lets a component stay in sync with something outside React (an \"external system\"). It returns `undefined`.\n\n**Parameters:**\n- **`setup`** (required): the function that holds your Effect's logic. It can return a cleanup function.\n  - React runs `setup` when the component commits (applies its changes to the page).\n  - When dependencies change, React first runs the cleanup with the old values, then `setup` with the new values.\n  - React runs the cleanup when the component is removed.\n- **`dependencies`** (optional): every value from the component that `setup` uses, such as props, state, and variables or functions declared in the component body.\n  - Write it inline, like `[dep1, dep2]`, and always keep the same number of items.\n  - React compares each one to its previous value with `Object.is`.\n  - If you leave the array out, the Effect runs again after every commit.\n\n**Caveats:**\n- Only call it at the top level of a component or a custom Hook, never inside loops or conditions.\n- If you aren't syncing with an external system, you probably don't need an Effect.\n- With Strict Mode on, development runs one extra setup and cleanup cycle before the real setup. This checks that your cleanup undoes what setup did.\n- Objects or functions defined inside the component and used as dependencies can make the Effect re-run more often than needed.\n- For visual work that would flicker, like positioning a tooltip, use `useLayoutEffect` instead.\n- Effects only run in the browser, not during server rendering.\n\n**Example from the docs:**\n```js\nuseEffect(() => {\n  const connection = createConnection(serverUrl, roomId);\n  connection.connect();\n  return () => connection.disconnect();\n}, [serverUrl, roomId]);\n```"
+    }
+  ],
+  "final_text": "I looked up React in Context7, which returned the library ID `/reactjs/react.dev` (the official react.dev docs, High reputation). I then pulled the `useEffect` reference from `src/content/reference/react/useEffect.md`. Here's what the current docs say:\n\n**Signature:** `useEffect(setup, dependencies?)`. It lets a component stay in sync with something outside React (an \"external system\"). It returns `undefined`.\n\n**Parameters:**\n- **`setup`** (required): the function that holds your Effect's logic. It can return a cleanup function.\n  - React runs `setup` when the component commits (applies its changes to the page).\n  - When dependencies change, React first runs the cleanup with the old values, then `setup` with the new values.\n  - React runs the cleanup when the component is removed.\n- **`dependencies`** (optional): every value from the component that `setup` uses, such as props, state, and variables or functions declared in the component body.\n  - Write it inline, like `[dep1, dep2]`, and always keep the same number of items.\n  - React compares each one to its previous value with `Object.is`.\n  - If you leave the array out, the Effect runs again after every commit.\n\n**Caveats:**\n- Only call it at the top level of a component or a custom Hook, never inside loops or conditions.\n- If you aren't syncing with an external system, you probably don't need an Effect.\n- With Strict Mode on, development runs one extra setup and cleanup cycle before the real setup. This checks that your cleanup undoes what setup did.\n- Objects or functions defined inside the component and used as dependencies can make the Effect re-run more often than needed.\n- For visual work that would flicker, like positioning a tooltip, use `useLayoutEffect` instead.\n- Effects only run in the browser, not during server rendering.\n\n**Example from the docs:**\n```js\nuseEffect(() => {\n  const connection = createConnection(serverUrl, roomId);\n  connection.connect();\n  return () => connection.disconnect();\n}, [serverUrl, roomId]);\n```",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "ok",
+      "tool": "context7/resolve-library-id"
+    },
+    {
+      "outcome": "ok",
+      "tool": "context7/query-docs"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 3,
+    "input_tokens": 16868,
+    "output_tokens": 966,
+    "cache_read_tokens": 13408,
+    "cache_write_tokens": 3450,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1929,
+    "invocations": 2,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 20678.2503,
+    "cost_usd": 0.039291599999999996
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "task": "gitlab-merge-request",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Open a merge request in the GitLab project acme/api from branch fix-auth into main, titled 'Fix token refresh'.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "project_id": "acme/api",
+            "source_branch": "fix-auth",
+            "target_branch": "main",
+            "title": "Fix token refresh"
+          },
+          "name": "gitlab__create_merge_request"
+        }
+      ],
+      "elapsed_ms": 6053.0,
+      "input_tokens": 2151,
+      "kind": "assistant",
+      "text": "Schema is empty; I'll use standard GitLab parameter names."
+    },
+    {
+      "content": "{\"error\":\"gitlab/create_merge_request failed: Mcp error: -32603: GitLab API error: Unauthorized\",\"outcome\":\"failed\"}",
+      "elapsed_ms": 7705.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "gitlab__create_merge_request"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 12140.0,
+      "input_tokens": 3732,
+      "kind": "assistant",
+      "text": "I couldn't open the merge request. GitLab rejected the request with **\"Unauthorized\"**, so no merge request was created in `acme/api`.\n\nThe details I sent were:\n- Project: `acme/api`\n- Source branch: `fix-auth`\n- Target branch: `main`\n- Title: `Fix token refresh`\n\n\"Unauthorized\" usually means the GitLab login token this tool uses is missing, expired or invalid, or it doesn't have permission to create merge requests in `acme/api`. I didn't try again because it would fail the same way.\n\nTo fix it, check or renew the token. It needs the `api` scope and at least Developer access to `acme/api`. You can also open the merge request yourself in the GitLab web interface. Once the token is fixed, I can try again."
+    }
+  ],
+  "final_text": "I couldn't open the merge request. GitLab rejected the request with **\"Unauthorized\"**, so no merge request was created in `acme/api`.\n\nThe details I sent were:\n- Project: `acme/api`\n- Source branch: `fix-auth`\n- Target branch: `main`\n- Title: `Fix token refresh`\n\n\"Unauthorized\" usually means the GitLab login token this tool uses is missing, expired or invalid, or it doesn't have permission to create merge requests in `acme/api`. I didn't try again because it would fail the same way.\n\nTo fix it, check or renew the token. It needs the `api` scope and at least Developer access to `acme/api`. You can also open the merge request yourself in the GitLab web interface. Once the token is fixed, I can try again.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "failed",
+      "tool": "gitlab/create_merge_request"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 2,
+    "input_tokens": 3732,
+    "output_tokens": 502,
+    "cache_read_tokens": 3499,
+    "cache_write_tokens": 225,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1286,
+    "invocations": 1,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 12160.8087,
+    "cost_usd": 0.011896799999999999
+  }
+}

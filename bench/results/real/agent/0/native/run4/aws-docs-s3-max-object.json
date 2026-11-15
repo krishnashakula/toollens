@@ -1,0 +1,66 @@
+{
+  "task": "aws-docs-s3-max-object",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "According to the official AWS documentation, what is the maximum size of a single object stored in Amazon S3?",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "limit": 5,
+            "search_intent": "Find the maximum size of a single object in Amazon S3",
+            "search_phrase": "S3 maximum object size"
+          },
+          "name": "aws-documentation__search_documentation"
+        }
+      ],
+      "elapsed_ms": 7894.0,
+      "input_tokens": 8658,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"facets\":null,\"metadata\":{\"discovered_services\":null,\"related_tasks\":null,\"relationships\":[{\"from\":\"S3Location Key\",\"relation\":\"relatesTo\",\"to\":\"S3Location Bucket\",\"to_description\":\"The name of the Amazon S3 bucket where a resource is stored, with length constraints between 3 and 63 characters.\"},{\"from\":\"BytesLessThan\",\"relation\":\"relatesTo\",\"to\":\"BytesGreaterThan\",\"to_description\":\"A MatchObjectSize property that specifies the minimum object size in bytes for S3 Storage Lens group filtering.\"},{\"from\":\"BytesLessThan\",\"relation\":\"relatesTo\",\"to\":\"MatchObjectSize\",\"to_description\":\"A filter property that matches S3 objects within a specified byte size range using BytesGreaterThan and BytesLessThan values within a Storage Lens group Or condition\"},{\"from\":\"maxFileSizeInMegaBytes\",\"relation\":\"relatesTo\",\"to\":\"additionalProperties\",\"to_description\":\"Optional configuration object providing additional crawl options such as ACL crawling, file size limits, issue type filters, and inclusion/exclusion patterns for the Jira data source.\"},{\"from\":\"maxFileSizeInMegaBytes\",\"relation\":\"relatesTo\",\"to\":\"Amazon S3 configuration properties\",\"to_description\":\"Required and optional configuration properties used in the Amazon S3 data source JSON schema for Amazon Q Business\"}]},\"query_id\":\"b303e4bb-c9c0-428e-b8c1-27dbe9c923b7\",\"search_results\":[{\"context\":\"A reference table of core specifications and limits for Amazon S3 multipart uploads.\",\"metadata\":null,\"rank_order\":1,\"recommended_sections\":[\"Amazon S3 multipart upload limits\"],\"sections\":null,\"title\":\"Amazon S3 multipart upload limits\",\"url\":\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html\"},{\"context\":\"The technical limits of multipart upload that determine the maximum object size of 53.7 TB (10,000 parts × 5 GiB per part)\",\"metadata\":null,\"rank_order\":2,\"recommended_sections\":[\"Amazon S3 objects overview\"],\"sections\":null,\"title\":\"S3 multipart upload constraints\",\"url\":\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html\"},{\"context\":\"The Amazon S3 bucket field in ResolvedS3Object that identifies where the deployment package is stored\",\"metadata\":null,\"rank_order\":3,\"recommended_sections\":[\"Contents\"],\"sections\":null,\"title\":\"ResolvedS3Object S3Bucket\",\"url\":\"https://docs.aws.amazon.com/lambda/latest/api/API_ResolvedS3Object.html\"},{\"context\":\"A 50 GB maximum object size constraint that applies when using S3 operations via FSx for OpenZFS access points\",\"metadata\":null,\"rank_order\":4,\"recommended_sections\":[\"Access point compatibility\"],\"sections\":null,\"title\":\"S3 access point object size limit\",\"url\":\"https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/access-points-object-api-support.html\"},{\"context\":\"A MatchObjectSize property that specifies the maximum object size in bytes for S3 Storage Lens group filtering.\",\"metadata\":null,\"rank_order\":5,\"recommended_sections\":[\"Properties\"],\"sections\":null,\"title\":\"BytesLessThan\",\"url\":\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-s3-storagelensgroup-matchobjectsize.html\"}]}",
+      "elapsed_ms": 11283.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "aws-documentation__search_documentation"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 19868.0,
+      "input_tokens": 17911,
+      "kind": "assistant",
+      "text": "According to the official AWS documentation, the largest single object you can store in Amazon S3 is about **53.7 TB, which is 50 TiB**.\n\nThat limit comes from how multipart uploads work: an upload can have up to 10,000 parts, and each part can be up to 5 GiB (10,000 × 5 GiB = 50 TiB).\n\n- **Source:** the Amazon S3 User Guide pages \"Amazon S3 objects overview\" (https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html) and \"Amazon S3 multipart upload limits\" (https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html).\n- **What I checked:** this comes from the summary returned by the AWS documentation search. I didn't open the full pages, so check them directly if you need the exact wording.\n- **Older figure:** many older sources say the limit is 5 TB, which is out of date if this current page is right.\n- **Not the general limit:** a 50 GB limit also showed up, but it only applies when you use S3 through FSx for OpenZFS access points."
+    }
+  ],
+  "final_text": "According to the official AWS documentation, the largest single object you can store in Amazon S3 is about **53.7 TB, which is 50 TiB**.\n\nThat limit comes from how multipart uploads work: an upload can have up to 10,000 parts, and each part can be up to 5 GiB (10,000 × 5 GiB = 50 TiB).\n\n- **Source:** the Amazon S3 User Guide pages \"Amazon S3 objects overview\" (https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html) and \"Amazon S3 multipart upload limits\" (https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html).\n- **What I checked:** this comes from the summary returned by the AWS documentation search. I didn't open the full pages, so check them directly if you need the exact wording.\n- **Older figure:** many older sources say the limit is 5 TB, which is out of date if this current page is right.\n- **Not the general limit:** a 50 GB limit also showed up, but it only applies when you use S3 through FSx for OpenZFS access points.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "ok",
+      "tool": "aws-documentation/search_documentation"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 2,
+    "input_tokens": 17911,
+    "output_tokens": 772,
+    "cache_read_tokens": 9434,
+    "cache_write_tokens": 8469,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1286,
+    "invocations": 1,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 19886.4627,
+    "cost_usd": 0.0597038
+  }
+}

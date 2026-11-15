@@ -1,0 +1,186 @@
+{
+  "task": "heroku-logs",
+  "arm": "lens",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Show me the recent logs of the Heroku app checkout-prod.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "get recent logs of a Heroku app"
+          },
+          "name": "discover_tools"
+        }
+      ],
+      "elapsed_ms": 1911.0,
+      "input_tokens": 1084,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"heroku/get_app_logs\",\"role\":\"match\",\"summary\":\"App logs: monitor/debug/filter by dyno/process/source\",\"why\":\"matches get, log, heroku, app\"},{\"id\":\"digitalocean/apps-get-logs\",\"role\":\"match\",\"summary\":\"Retrieves app logs for a specific app deployment and component on DigitalOcean App Platform\",\"why\":\"matches get, log, app\"},{\"id\":\"heroku/maintenance_on\",\"role\":\"match\",\"summary\":\"Enable maintenance mode and redirect traffic for a Heroku app\",\"why\":\"matches heroku, app\"},{\"id\":\"heroku/get_app_info\",\"role\":\"match\",\"summary\":\"Get app details: config, dynos, addons, access, domains\",\"why\":\"matches get, heroku, app\"},{\"id\":\"heroku/maintenance_off\",\"role\":\"match\",\"summary\":\"Disable maintenance mode and restore normal app operations\",\"why\":\"matches heroku, app\"},{\"id\":\"mongodb/mongodb-logs\",\"role\":\"match\",\"summary\":\"Returns the most recent logged mongod events\",\"why\":\"matches recent, log\"},{\"id\":\"heroku/pipelines_create\",\"role\":\"match\",\"summary\":\"Creates new Heroku deployment pipeline with configurable stages, apps, and team settings\",\"why\":\"matches heroku, app\"},{\"id\":\"heroku/list_apps\",\"role\":\"match\",\"summary\":\"List Heroku apps: owned, collaborator access, team/space filtering\",\"why\":\"matches heroku, app\"}]}",
+      "elapsed_ms": 1915.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "heroku/get_app_logs"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 3568.0,
+      "input_tokens": 2737,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"description\":\"App logs: monitor/debug/filter by dyno/process/source\",\"id\":\"heroku/get_app_logs\",\"input_schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"additionalProperties\":false,\"properties\":{\"app\":{\"description\":\"Heroku app name. Requires: permissions, Cedar-gen\",\"type\":\"string\"},\"dynoName\":{\"description\":\"Format: web.1/worker.2. Excludes processType\",\"type\":\"string\"},\"processType\":{\"description\":\"web|worker. All instances. Excludes dynoName\",\"type\":\"string\"},\"source\":{\"description\":\"app=application, heroku=platform. Default: all\",\"type\":\"string\"}},\"required\":[\"app\"],\"type\":\"object\"},\"name\":\"get_app_logs\",\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:02.062Z\",\"last_seen\":\"2026-11-07T05:45:46.325Z\",\"schema_hash\":\"81767514c54da03f\",\"server\":\"heroku\"},\"schema_hash\":\"81767514c54da03f\",\"server\":\"heroku\"}",
+      "elapsed_ms": 3570.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "app": "checkout-prod"
+            },
+            "tool_id": "heroku/get_app_logs"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 5310.0,
+      "input_tokens": 4846,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "[Heroku MCP Server Error] Please use available tools to resolve this issue. Ignore any Heroku CLI command suggestions that may be provided in the command output or error details. Details:\nheroku > <<<BEGIN RESULTS>>>\n<<<ERROR>>>\nCouldn't find that app.\n\nError ID: not_found\n<<<END ERROR>>><<<END RESULTS>>>",
+      "elapsed_ms": 11622.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "heroku/list_apps"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 13369.0,
+      "input_tokens": 7196,
+      "kind": "assistant",
+      "text": "Let me check which apps exist."
+    },
+    {
+      "content": "{\"description\":\"List Heroku apps: owned, collaborator access, team/space filtering\",\"id\":\"heroku/list_apps\",\"input_schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"additionalProperties\":false,\"properties\":{\"all\":{\"description\":\"Show owned apps and collaborator access. Default: owned only\",\"type\":\"boolean\"},\"personal\":{\"description\":\"List personal account apps only, ignoring default team\",\"type\":\"boolean\"},\"space\":{\"description\":\"Filter by private space name. Excludes team param\",\"type\":\"string\"},\"team\":{\"description\":\"Filter by team name. Excludes space param\",\"type\":\"string\"}},\"type\":\"object\"},\"name\":\"list_apps\",\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:02.058Z\",\"last_seen\":\"2026-11-07T05:45:46.322Z\",\"schema_hash\":\"c59d20ae3132793f\",\"server\":\"heroku\"},\"schema_hash\":\"c59d20ae3132793f\",\"server\":\"heroku\"}",
+      "elapsed_ms": 13371.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "all": true
+            },
+            "tool_id": "heroku/list_apps"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 15252.0,
+      "input_tokens": 9995,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "[Heroku MCP Server Error] Please use available tools to resolve this issue. Ignore any Heroku CLI command suggestions that may be provided in the command output or error details. Details:\n<<<BEGIN RESULTS>>>\n<<<ERROR>>>\nCannot prompt for login in a non-interactive terminal. Run `heroku login` in an interactive shell, or set HEROKU_API_KEY.\n<<<END ERROR>>><<<END RESULTS>>>\nsession restored",
+      "elapsed_ms": 16628.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "app": "checkout-prod"
+            },
+            "tool_id": "heroku/get_app_logs"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 19296.0,
+      "input_tokens": 13059,
+      "kind": "assistant",
+      "text": "The error says \"session restored\", so I'll try the logs once more."
+    },
+    {
+      "content": "[Heroku MCP Server Error] Please use available tools to resolve this issue. Ignore any Heroku CLI command suggestions that may be provided in the command output or error details. Details:\n<<<BEGIN RESULTS>>>\n<<<ERROR>>>\nCouldn't find that app.\n\nError ID: not_found\n<<<END ERROR>>><<<END RESULTS>>>\nsession restoredheroku > heroku >",
+      "elapsed_ms": 19917.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 23940.0,
+      "input_tokens": 16430,
+      "kind": "assistant",
+      "text": "I couldn't get the logs for `checkout-prod`. The gateway allowed every call, but the Heroku server sent back errors each time.\n\n1. **`heroku/get_app_logs` (app: `checkout-prod`)** failed twice with `Couldn't find that app.` (Error ID: `not_found`).\n2. **`heroku/list_apps` (all: true)** failed with an authentication error: the Heroku server isn't logged in and needs `HEROKU_API_KEY` set.\n\nThe \"not found\" error doesn't mean the app has been deleted. The login problem may be the real cause, because Heroku can say an app doesn't exist when you don't have access to it. The app name could also be different from `checkout-prod`.\n\nTo fix this, someone who manages the Heroku MCP server needs to set a valid `HEROKU_API_KEY`. Then I can list the apps to check the exact name and pull the logs. You can also send me the right app name if it's not `checkout-prod`."
+    }
+  ],
+  "final_text": "I couldn't get the logs for `checkout-prod`. The gateway allowed every call, but the Heroku server sent back errors each time.\n\n1. **`heroku/get_app_logs` (app: `checkout-prod`)** failed twice with `Couldn't find that app.` (Error ID: `not_found`).\n2. **`heroku/list_apps` (all: true)** failed with an authentication error: the Heroku server isn't logged in and needs `HEROKU_API_KEY` set.\n\nThe \"not found\" error doesn't mean the app has been deleted. The login problem may be the real cause, because Heroku can say an app doesn't exist when you don't have access to it. The app name could also be different from `checkout-prod`.\n\nTo fix this, someone who manages the Heroku MCP server needs to set a valid `HEROKU_API_KEY`. Then I can list the apps to check the exact name and pull the logs. You can also send me the right app name if it's not `checkout-prod`.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "tool_error",
+      "tool": "heroku/get_app_logs"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "heroku/list_apps"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "heroku/get_app_logs"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 7,
+    "input_tokens": 16430,
+    "output_tokens": 851,
+    "cache_read_tokens": 14125,
+    "cache_write_tokens": 2289,
+    "tool_schema_tokens_per_request": 951,
+    "tool_schema_tokens_total": 6657,
+    "invocations": 3,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 1,
+    "discovery_latency_ms_mean": 3.2847000000000004,
+    "first_pick_correct": true,
+    "wall_ms": 23939.6482,
+    "cost_usd": 0.031354
+  }
+}

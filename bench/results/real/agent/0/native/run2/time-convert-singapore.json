@@ -1,0 +1,66 @@
+{
+  "task": "time-convert-singapore",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "A call is scheduled for 9:30 AM Dubai time today. What time is that in Singapore?",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "source_timezone": "Asia/Dubai",
+            "target_timezone": "Asia/Singapore",
+            "time": "09:30"
+          },
+          "name": "time__convert_time"
+        }
+      ],
+      "elapsed_ms": 6031.0,
+      "input_tokens": 5248,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"source\":{\"datetime\":\"2026-11-15T09:30:00+04:00\",\"day_of_week\":\"Sunday\",\"is_dst\":false,\"timezone\":\"Asia/Dubai\"},\"target\":{\"datetime\":\"2026-11-15T13:30:00+08:00\",\"day_of_week\":\"Sunday\",\"is_dst\":false,\"timezone\":\"Asia/Singapore\"},\"time_difference\":\"+4.0h\"}",
+      "elapsed_ms": 7273.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "time__convert_time"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 10395.0,
+      "input_tokens": 9970,
+      "kind": "assistant",
+      "text": "The call is at **1:30 PM in Singapore** (Asia/Singapore, UTC+8) on Sunday, 15 November 2026. That matches 9:30 AM in Dubai (Asia/Dubai, UTC+4).\n\nSingapore is 4 hours ahead of Dubai. Neither city uses daylight saving time, so the gap is the same all year."
+    }
+  ],
+  "final_text": "The call is at **1:30 PM in Singapore** (Asia/Singapore, UTC+8) on Sunday, 15 November 2026. That matches 9:30 AM in Dubai (Asia/Dubai, UTC+4).\n\nSingapore is 4 hours ahead of Dubai. Neither city uses daylight saving time, so the gap is the same all year.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "ok",
+      "tool": "time/convert_time"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 2,
+    "input_tokens": 9970,
+    "output_tokens": 355,
+    "cache_read_tokens": 6024,
+    "cache_write_tokens": 3938,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1286,
+    "invocations": 1,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 10402.0368,
+    "cost_usd": 0.028026799999999998
+  }
+}

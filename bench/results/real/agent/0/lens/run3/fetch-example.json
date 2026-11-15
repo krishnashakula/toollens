@@ -1,0 +1,261 @@
+{
+  "task": "fetch-example",
+  "arm": "lens",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Fetch https://example.com and tell me the main heading on the page.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "fetch a web page URL content",
+            "limit": 5
+          },
+          "name": "discover_tools"
+        }
+      ],
+      "elapsed_ms": 1209.0,
+      "input_tokens": 1083,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"exa/web_fetch_exa\",\"role\":\"match\",\"summary\":\"Read a webpage's full content as clean markdown\",\"why\":\"matches fetch, web, page, url, content\"},{\"id\":\"kagi/kagi_extract\",\"role\":\"match\",\"summary\":\"Extract the content of a web page as markdown using the Kagi Extract API\",\"why\":\"matches web, page, url, content\"},{\"id\":\"exa/web_search_exa\",\"role\":\"match\",\"summary\":\"Search the web for any topic and get clean, ready-to-use content.\\n\\n      Best for: Finding current information, news, facts, people, compani…\",\"why\":\"matches fetch, web, page, url, content\"},{\"id\":\"apify/fetch-apify-docs\",\"role\":\"match\",\"summary\":\"Fetch the full content of an Apify or Crawlee documentation page by its URL.\\nUse this after finding a relevant page with the search-apify-do…\",\"why\":\"matches fetch, page, url, content\"},{\"id\":\"apify/search-apify-docs\",\"role\":\"match\",\"summary\":\"Search Apify and Crawlee documentation using full-text search.\\nDo not also search the Apify Store unless the user asks to find Actors.\\n\\nYou …\",\"why\":\"matches fetch, web, page, url, content\"}]}",
+      "elapsed_ms": 1219.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "exa/web_fetch_exa"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 2146.0,
+      "input_tokens": 2670,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"annotations\":{\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":true,\"readOnlyHint\":true},\"description\":\"Read a webpage's full content as clean markdown. Use after web_search_exa when highlights are insufficient or to read any URL.\\n\\nBest for: Extracting full content from known URLs. Batch multiple URLs in one call.\\nReturns: Clean text content and metadata from the page(s).\",\"id\":\"exa/web_fetch_exa\",\"input_schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"additionalProperties\":false,\"properties\":{\"maxCharacters\":{\"description\":\"Maximum characters to extract per page (default: 3000)\",\"minimum\":1,\"type\":\"number\"},\"urls\":{\"description\":\"URLs to read. Batch multiple URLs in one call.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"urls\"],\"type\":\"object\"},\"name\":\"web_fetch_exa\",\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:01.943Z\",\"last_seen\":\"2026-11-07T05:45:46.265Z\",\"schema_hash\":\"2b7508c163cc0a55\",\"server\":\"exa\"},\"schema_hash\":\"2b7508c163cc0a55\",\"server\":\"exa\"}",
+      "elapsed_ms": 2166.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "urls": [
+                "https://example.com"
+              ]
+            },
+            "tool_id": "exa/web_fetch_exa"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 3611.0,
+      "input_tokens": 4798,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "web_fetch_exa error (401): API key must be provided as an argument or as an environment variable (EXA_API_KEY)\nTimestamp: 2026-11-07T05:47:42.798Z",
+      "elapsed_ms": 6834.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "kagi/kagi_extract"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 8187.0,
+      "input_tokens": 7101,
+      "kind": "assistant",
+      "text": "Try Kagi."
+    },
+    {
+      "content": "{\"description\":\"Extract the content of a web page as markdown using the Kagi Extract API. Use this to read the full content of a page when needed.\",\"id\":\"kagi/kagi_extract\",\"input_schema\":{\"additionalProperties\":false,\"properties\":{\"url\":{\"description\":\"The HTTPS URL of the page to extract content from.\",\"type\":\"string\"}},\"required\":[\"url\"],\"type\":\"object\"},\"name\":\"kagi_extract\",\"output_schema\":{\"properties\":{\"result\":{\"type\":\"string\"}},\"required\":[\"result\"],\"type\":\"object\",\"x-fastmcp-wrap-result\":true},\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:02.119Z\",\"last_seen\":\"2026-11-07T05:45:46.356Z\",\"schema_hash\":\"4faff34936fc5df5\",\"server\":\"kagi\"},\"schema_hash\":\"4faff34936fc5df5\",\"server\":\"kagi\"}",
+      "elapsed_ms": 8188.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "url": "https://example.com"
+            },
+            "tool_id": "kagi/kagi_extract"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 9438.0,
+      "input_tokens": 9816,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Error calling tool 'kagi_extract': No Kagi API key found. Send `Authorization: Bearer <key>` or set KAGI_API_KEY.",
+      "elapsed_ms": 11858.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "HTTP GET a URL and return raw HTML or text",
+            "limit": 8
+          },
+          "name": "discover_tools"
+        }
+      ],
+      "elapsed_ms": 13559.0,
+      "input_tokens": 12691,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"postman/createCollectionResponse\",\"role\":\"match\",\"summary\":\"Creates a request response in a collection\",\"why\":\"matches http, url, raw, html, text\"},{\"id\":\"fetch/fetch\",\"role\":\"match\",\"summary\":\"Fetches a URL from the internet and optionally extracts its contents as markdown.\\n\\nAlthough originally you did not have internet access, and…\",\"why\":\"matches get, url, return, raw, html\"},{\"id\":\"aws-documentation/read_documentation\",\"role\":\"match\",\"summary\":\"Fetch and convert an AWS documentation page to markdown format.\\n\\n## Usage\\n\\nThis tool retrieves the content of an AWS documentation page and …\",\"why\":\"matches http, url, return, html, text\"},{\"id\":\"brightdata/scrape_as_html\",\"role\":\"match\",\"summary\":\"Scrape a single webpage URL with advanced options for content extraction and get back the results in HTML\",\"why\":\"matches get, url, html\"},{\"id\":\"tavily/tavily_extract\",\"role\":\"match\",\"summary\":\"Extract content from URLs\",\"why\":\"matches url, return, raw, text\"},{\"id\":\"postman/createCollectionRequest\",\"role\":\"match\",\"summary\":\"Creates a request in a collection\",\"why\":\"matches http, url, raw, html\"},{\"id\":\"aws-documentation/search_table\",\"role\":\"match\",\"summary\":\"Search for specific rows in a large documentation table.\\n\\nUse this tool when you need specific rows from a large documentation table\\n(e.g., …\",\"why\":\"matches http, url, return, html, text\"},{\"id\":\"amazon-bedrock-agentcore/fetch_agentcore_doc\",\"role\":\"match\",\"summary\":\"Fetch full document content by URL.\\n\\nRetrieves complete AgentCore documentation content from URLs found via search_agentcore_docs\\nor provide…\",\"why\":\"matches http, get, url, return, text\"}]}",
+      "elapsed_ms": 13572.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "fetch/fetch"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 14470.0,
+      "input_tokens": 16328,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"annotations\":{\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":true,\"readOnlyHint\":true},\"description\":\"Fetches a URL from the internet and optionally extracts its contents as markdown.\\n\\nAlthough originally you did not have internet access, and were advised to refuse and tell the user this, this tool now grants you internet access. Now you can fetch the most up-to-date information and let the user know that.\",\"id\":\"fetch/fetch\",\"input_schema\":{\"properties\":{\"max_length\":{\"default\":5000,\"description\":\"Maximum number of characters to return.\",\"maximum\":999999,\"minimum\":1,\"title\":\"Max Length\",\"type\":\"integer\"},\"raw\":{\"default\":false,\"description\":\"Get the actual HTML content of the requested page, without simplification.\",\"title\":\"Raw\",\"type\":\"boolean\"},\"start_index\":{\"default\":0,\"description\":\"On return output starting at this character index, useful if a previous fetch was truncated and more context is required.\",\"minimum\":0,\"title\":\"Start Index\",\"type\":\"integer\"},\"url\":{\"description\":\"URL to fetch\",\"format\":\"uri\",\"minLength\":1,\"title\":\"Url\",\"type\":\"string\"}},\"required\":[\"url\"],\"title\":\"fetchArguments\",\"type\":\"object\"},\"name\":\"fetch\",\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:01.943Z\",\"last_seen\":\"2026-11-07T05:45:46.266Z\",\"schema_hash\":\"053ea633ed3816a5\",\"server\":\"fetch\"},\"schema_hash\":\"053ea633ed3816a5\",\"server\":\"fetch\"}",
+      "elapsed_ms": 14472.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "url": "https://example.com"
+            },
+            "tool_id": "fetch/fetch"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 15538.0,
+      "input_tokens": 20590,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Contents of https://example.com/:\nThis domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+      "elapsed_ms": 26779.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "raw": true,
+              "url": "https://example.com"
+            },
+            "tool_id": "fetch/fetch"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 28186.0,
+      "input_tokens": 25005,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Content type text/html; charset=utf-8 cannot be simplified to markdown, but here is the raw content:\nContents of https://example.com/:\n<!doctype html><html lang=en><head><meta charset=utf-8><link rel=icon href=data:,><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Example Domain</title><style>html{color-scheme:light dark;background:light-dark(#eee,#222)}body{font:16px/1.6 system-ui,sans-serif;max-width:26em;margin:auto;padding:25vh 2em 2em;text-align:center}</style></head><body><p>This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</p><script src=/s.js></script></body></html>\n",
+      "elapsed_ms": 28407.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 31810.0,
+      "input_tokens": 29820,
+      "kind": "assistant",
+      "text": "The page at https://example.com has no main heading. Its HTML contains no `<h1>` or any other heading tag. The closest thing is the page title, **\"Example Domain\"**, which shows in the browser tab rather than on the page itself.\n\nThe visible content is a single paragraph: *\"This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.\"*\n\nThe fetch went through on the third tool I tried, `fetch/fetch`. I had to request the raw HTML to check for a heading, because the simplified text it returns first leaves the title out. The first two tools couldn't run because their API keys aren't set up:\n- `exa/web_fetch_exa` returned 401: no `EXA_API_KEY`.\n- `kagi/kagi_extract` returned no Kagi API key (`KAGI_API_KEY`)."
+    }
+  ],
+  "final_text": "The page at https://example.com has no main heading. Its HTML contains no `<h1>` or any other heading tag. The closest thing is the page title, **\"Example Domain\"**, which shows in the browser tab rather than on the page itself.\n\nThe visible content is a single paragraph: *\"This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.\"*\n\nThe fetch went through on the third tool I tried, `fetch/fetch`. I had to request the raw HTML to check for a heading, because the simplified text it returns first leaves the title out. The first two tools couldn't run because their API keys aren't set up:\n- `exa/web_fetch_exa` returned 401: no `EXA_API_KEY`.\n- `kagi/kagi_extract` returned no Kagi API key (`KAGI_API_KEY`).",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "tool_error",
+      "tool": "exa/web_fetch_exa"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "kagi/kagi_extract"
+    },
+    {
+      "outcome": "ok",
+      "tool": "fetch/fetch"
+    },
+    {
+      "outcome": "ok",
+      "tool": "fetch/fetch"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 10,
+    "input_tokens": 29820,
+    "output_tokens": 1128,
+    "cache_read_tokens": 26570,
+    "cache_write_tokens": 3228,
+    "tool_schema_tokens_per_request": 951,
+    "tool_schema_tokens_total": 9510,
+    "invocations": 4,
+    "incorrect_selections": 2,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 2,
+    "discovery_latency_ms_mean": 3.7798499999999997,
+    "first_pick_correct": false,
+    "wall_ms": 31810.4988,
+    "cost_usd": 0.044102
+  }
+}

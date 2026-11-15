@@ -41,6 +41,8 @@
     "512",
     "-v",
     "toollens-cache:/cache",
+    "-e",
+    "MEMORY_FILE_PATH=/tmp/memory.jsonl",
     "toollens-sandbox:1",
     "npx",
     "-y",

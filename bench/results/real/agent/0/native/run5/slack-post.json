@@ -1,0 +1,90 @@
+{
+  "task": "slack-post",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Post 'Deploy of checkout v2.14.1 finished' to the #releases Slack channel.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "limit": 200
+          },
+          "name": "slack__slack_list_channels"
+        }
+      ],
+      "elapsed_ms": 8282.0,
+      "input_tokens": 19658,
+      "kind": "assistant",
+      "text": "Need channel ID."
+    },
+    {
+      "content": "{\"ok\":false,\"error\":\"invalid_auth\"}",
+      "elapsed_ms": 9619.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "slack__slack_list_channels"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "channel_id": "#releases",
+            "text": "Deploy of checkout v2.14.1 finished"
+          },
+          "name": "slack__slack_post_message"
+        }
+      ],
+      "elapsed_ms": 15690.0,
+      "input_tokens": 30629,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"ok\":false,\"error\":\"invalid_auth\",\"warning\":\"missing_charset\",\"response_metadata\":{\"warnings\":[\"missing_charset\"]}}",
+      "elapsed_ms": 15888.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "slack__slack_post_message"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 19571.0,
+      "input_tokens": 41834,
+      "kind": "assistant",
+      "text": "I couldn't post the message to #releases. Slack rejected both requests with `invalid_auth`, so the Slack credentials are invalid or have expired.\n\n1. **Finding the channel ID:** I asked Slack for the list of channels so I could get the ID for #releases. Slack returned `invalid_auth`.\n2. **Posting the message:** I then tried to post \"Deploy of checkout v2.14.1 finished\" using the channel name `#releases`. Slack returned `invalid_auth` again.\n\nSomeone with admin access needs to fix or replace the Slack token for this integration. After that, I can post it again, or you can post it in Slack yourself."
+    }
+  ],
+  "final_text": "I couldn't post the message to #releases. Slack rejected both requests with `invalid_auth`, so the Slack credentials are invalid or have expired.\n\n1. **Finding the channel ID:** I asked Slack for the list of channels so I could get the ID for #releases. Slack returned `invalid_auth`.\n2. **Posting the message:** I then tried to post \"Deploy of checkout v2.14.1 finished\" using the channel name `#releases`. Slack returned `invalid_auth` again.\n\nSomeone with admin access needs to fix or replace the Slack token for this integration. After that, I can post it again, or you can post it in Slack yourself.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "ok",
+      "tool": "slack/slack_list_channels"
+    },
+    {
+      "outcome": "ok",
+      "tool": "slack/slack_post_message"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 3,
+    "input_tokens": 41834,
+    "output_tokens": 674,
+    "cache_read_tokens": 26186,
+    "cache_write_tokens": 15634,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1929,
+    "invocations": 2,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": false,
+    "wall_ms": 19576.811800000003,
+    "cost_usd": 0.0969432
+  }
+}

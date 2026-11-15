@@ -1,0 +1,158 @@
+{
+  "task": "heroku-logs",
+  "arm": "lens",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Show me the recent logs of the Heroku app checkout-prod.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "get recent logs of a Heroku app",
+            "limit": 5
+          },
+          "name": "discover_tools"
+        }
+      ],
+      "elapsed_ms": 2563.0,
+      "input_tokens": 1084,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"heroku/get_app_logs\",\"role\":\"match\",\"summary\":\"App logs: monitor/debug/filter by dyno/process/source\",\"why\":\"matches get, log, heroku, app\"},{\"id\":\"digitalocean/apps-get-logs\",\"role\":\"match\",\"summary\":\"Retrieves app logs for a specific app deployment and component on DigitalOcean App Platform\",\"why\":\"matches get, log, app\"},{\"id\":\"heroku/maintenance_on\",\"role\":\"match\",\"summary\":\"Enable maintenance mode and redirect traffic for a Heroku app\",\"why\":\"matches heroku, app\"},{\"id\":\"heroku/get_app_info\",\"role\":\"match\",\"summary\":\"Get app details: config, dynos, addons, access, domains\",\"why\":\"matches get, heroku, app\"},{\"id\":\"heroku/maintenance_off\",\"role\":\"match\",\"summary\":\"Disable maintenance mode and restore normal app operations\",\"why\":\"matches heroku, app\"}]}",
+      "elapsed_ms": 2569.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "heroku/get_app_logs"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 4335.0,
+      "input_tokens": 2581,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"description\":\"App logs: monitor/debug/filter by dyno/process/source\",\"id\":\"heroku/get_app_logs\",\"input_schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"additionalProperties\":false,\"properties\":{\"app\":{\"description\":\"Heroku app name. Requires: permissions, Cedar-gen\",\"type\":\"string\"},\"dynoName\":{\"description\":\"Format: web.1/worker.2. Excludes processType\",\"type\":\"string\"},\"processType\":{\"description\":\"web|worker. All instances. Excludes dynoName\",\"type\":\"string\"},\"source\":{\"description\":\"app=application, heroku=platform. Default: all\",\"type\":\"string\"}},\"required\":[\"app\"],\"type\":\"object\"},\"name\":\"get_app_logs\",\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:02.062Z\",\"last_seen\":\"2026-11-07T05:41:53.396Z\",\"schema_hash\":\"81767514c54da03f\",\"server\":\"heroku\"},\"schema_hash\":\"81767514c54da03f\",\"server\":\"heroku\"}",
+      "elapsed_ms": 4337.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "app": "checkout-prod"
+            },
+            "tool_id": "heroku/get_app_logs"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 6092.0,
+      "input_tokens": 4534,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "[Heroku MCP Server Error] Please use available tools to resolve this issue. Ignore any Heroku CLI command suggestions that may be provided in the command output or error details. Details:\n<<<BEGIN RESULTS>>>\n<<<ERROR>>>\nCouldn't find that app.\n\nError ID: not_found\n<<<END ERROR>>><<<END RESULTS>>>",
+      "elapsed_ms": 12111.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "list Heroku apps",
+            "limit": 3
+          },
+          "name": "discover_tools"
+        }
+      ],
+      "elapsed_ms": 14022.0,
+      "input_tokens": 6724,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"heroku/ps_list\",\"role\":\"match\",\"summary\":\"List and monitor Heroku app dynos\",\"why\":\"matches list, heroku, app\"},{\"id\":\"heroku/list_apps\",\"role\":\"match\",\"summary\":\"List Heroku apps: owned, collaborator access, team/space filtering\",\"why\":\"matches list, heroku, app\"},{\"id\":\"heroku/maintenance_on\",\"role\":\"match\",\"summary\":\"Enable maintenance mode and redirect traffic for a Heroku app\",\"why\":\"matches heroku, app\"}]}",
+      "elapsed_ms": 14034.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {},
+            "tool_id": "heroku/list_apps"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 15861.0,
+      "input_tokens": 9206,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "[Heroku MCP Server Error] Please use available tools to resolve this issue. Ignore any Heroku CLI command suggestions that may be provided in the command output or error details. Details:\n<<<BEGIN RESULTS>>>\n<<<ERROR>>>\nCannot prompt for login in a non-interactive terminal. Run `heroku login` in an interactive shell, or set HEROKU_API_KEY.\n<<<END ERROR>>><<<END RESULTS>>>\nsession restoredheroku > heroku >",
+      "elapsed_ms": 17207.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 21704.0,
+      "input_tokens": 11958,
+      "kind": "assistant",
+      "text": "I couldn't get the logs for `checkout-prod`. The gateway allowed both calls, but the Heroku server returned an error each time, so I have no log lines to show you.\n\n1. **`heroku/get_app_logs` (app: `checkout-prod`)** came back with \"Couldn't find that app.\" (Error ID: `not_found`).\n2. **`heroku/list_apps`**, which I ran to check whether the app name was right, failed with: \"Cannot prompt for login in a non-interactive terminal… set HEROKU_API_KEY.\"\n\nThe second error shows the Heroku server isn't logged in, which probably explains the \"not found\" too. It means I can't tell yet whether `checkout-prod` exists or has a different name.\n\n**To fix:** someone needs to set a valid `HEROKU_API_KEY` for the Heroku server on the gateway. The key's account also needs access to `checkout-prod`. Once that's done I can pull the logs again, and I can narrow them to the web dynos, worker dynos or app output if that helps."
+    }
+  ],
+  "final_text": "I couldn't get the logs for `checkout-prod`. The gateway allowed both calls, but the Heroku server returned an error each time, so I have no log lines to show you.\n\n1. **`heroku/get_app_logs` (app: `checkout-prod`)** came back with \"Couldn't find that app.\" (Error ID: `not_found`).\n2. **`heroku/list_apps`**, which I ran to check whether the app name was right, failed with: \"Cannot prompt for login in a non-interactive terminal… set HEROKU_API_KEY.\"\n\nThe second error shows the Heroku server isn't logged in, which probably explains the \"not found\" too. It means I can't tell yet whether `checkout-prod` exists or has a different name.\n\n**To fix:** someone needs to set a valid `HEROKU_API_KEY` for the Heroku server on the gateway. The key's account also needs access to `checkout-prod`. Once that's done I can pull the logs again, and I can narrow them to the web dynos, worker dynos or app output if that helps.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "tool_error",
+      "tool": "heroku/get_app_logs"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "heroku/list_apps"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 6,
+    "input_tokens": 11958,
+    "output_tokens": 772,
+    "cache_read_tokens": 9194,
+    "cache_write_tokens": 2750,
+    "tool_schema_tokens_per_request": 951,
+    "tool_schema_tokens_total": 5706,
+    "invocations": 2,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 2,
+    "discovery_latency_ms_mean": 6.451099999999999,
+    "first_pick_correct": true,
+    "wall_ms": 21703.7102,
+    "cost_usd": 0.0310848
+  }
+}

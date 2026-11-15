@@ -1,0 +1,64 @@
+{
+  "task": "digitalocean-droplets",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "List all droplets in our DigitalOcean account.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "PerPage": 200
+          },
+          "name": "digitalocean__droplet-list"
+        }
+      ],
+      "elapsed_ms": 9014.0,
+      "input_tokens": 13151,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "api error: GET https://api.digitalocean.com/v2/droplets?page=1&per_page=200: 401 (request \"478be8b2-f24d-444a-a7ca-e770e8443310\") Unable to authenticate you",
+      "elapsed_ms": 11306.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "digitalocean__droplet-list"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 17212.0,
+      "input_tokens": 20649,
+      "kind": "assistant",
+      "text": "I couldn't list the droplets. DigitalOcean rejected the request with **401 Unauthorized (\"Unable to authenticate you\")**, request ID `478be8b2-f24d-444a-a7ca-e770e8443310`.\n\nThe call was `GET /v2/droplets`, which lists every droplet in the account. A 401 means the API token is missing, expired, revoked or invalid. Trying again with the same token won't work, so I stopped there and didn't make up a list.\n\nThere is an Insights resources list I could check instead, but it only shows resources that have telemetry turned on, so it wouldn't give you every droplet.\n\n**To fix it:** check or replace the DigitalOcean API token set up for this tool. It needs at least `droplet:read` access. Once that's done I can run the request again."
+    }
+  ],
+  "final_text": "I couldn't list the droplets. DigitalOcean rejected the request with **401 Unauthorized (\"Unable to authenticate you\")**, request ID `478be8b2-f24d-444a-a7ca-e770e8443310`.\n\nThe call was `GET /v2/droplets`, which lists every droplet in the account. A 401 means the API token is missing, expired, revoked or invalid. Trying again with the same token won't work, so I stopped there and didn't make up a list.\n\nThere is an Insights resources list I could check instead, but it only shows resources that have telemetry turned on, so it wouldn't give you every droplet.\n\n**To fix it:** check or replace the DigitalOcean API token set up for this tool. It needs at least `droplet:read` access. Once that's done I can run the request again.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "tool_error",
+      "tool": "digitalocean/droplet-list"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 2,
+    "input_tokens": 20649,
+    "output_tokens": 687,
+    "cache_read_tokens": 9180,
+    "cache_write_tokens": 11457,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1286,
+    "invocations": 1,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 17226.1771,
+    "cost_usd": 0.072909
+  }
+}

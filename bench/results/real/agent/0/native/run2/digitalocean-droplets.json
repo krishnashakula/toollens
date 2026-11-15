@@ -1,0 +1,65 @@
+{
+  "task": "digitalocean-droplets",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "List all droplets in our DigitalOcean account.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "Page": 1,
+            "PerPage": 200
+          },
+          "name": "digitalocean__droplet-list"
+        }
+      ],
+      "elapsed_ms": 8919.0,
+      "input_tokens": 10073,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "api error: GET https://api.digitalocean.com/v2/droplets?page=1&per_page=200: 401 (request \"5d6483aa-057e-4647-a575-4395326f72bd\") Unable to authenticate you",
+      "elapsed_ms": 10425.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "digitalocean__droplet-list"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 14765.0,
+      "input_tokens": 14713,
+      "kind": "assistant",
+      "text": "I couldn't list the droplets because DigitalOcean rejected the request. The API returned **401 \"Unable to authenticate you\"** (request ID `5d6483aa-057e-4647-a575-4395326f72bd`).\n\nThis means the API token the DigitalOcean integration uses is missing, invalid, expired or revoked. I didn't retry, because the same token would fail again.\n\n**To fix it:** someone with access to the DigitalOcean account needs to create or update the API token for the integration. It needs read access to droplets. Once that's done, I can run the list again."
+    }
+  ],
+  "final_text": "I couldn't list the droplets because DigitalOcean rejected the request. The API returned **401 \"Unable to authenticate you\"** (request ID `5d6483aa-057e-4647-a575-4395326f72bd`).\n\nThis means the API token the DigitalOcean integration uses is missing, invalid, expired or revoked. I didn't retry, because the same token would fail again.\n\n**To fix it:** someone with access to the DigitalOcean account needs to create or update the API token for the integration. It needs read access to droplets. Once that's done, I can run the list again.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "tool_error",
+      "tool": "digitalocean/droplet-list"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 2,
+    "input_tokens": 14713,
+    "output_tokens": 519,
+    "cache_read_tokens": 7285,
+    "cache_write_tokens": 7416,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1286,
+    "invocations": 1,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 14780.2202,
+    "cost_usd": 0.048965
+  }
+}

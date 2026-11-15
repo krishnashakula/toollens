@@ -1,0 +1,123 @@
+{
+  "task": "geocode-eiffel",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "What are the latitude and longitude of the Eiffel Tower?",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "country": [
+              "FR"
+            ],
+            "proximity": {
+              "latitude": 48.8584,
+              "longitude": 2.2945
+            },
+            "q": "Eiffel Tower, Paris"
+          },
+          "name": "mapbox__search_and_geocode_tool"
+        }
+      ],
+      "elapsed_ms": 8626.0,
+      "input_tokens": 10247,
+      "kind": "assistant",
+      "text": "Need forward geocoding."
+    },
+    {
+      "content": "No access token available. Please provide via Bearer auth or MAPBOX_ACCESS_TOKEN env var",
+      "elapsed_ms": 13041.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "mapbox__search_and_geocode_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "max_results": 1,
+            "query": "Eiffel Tower, Paris"
+          },
+          "name": "aws-location__search_places"
+        }
+      ],
+      "elapsed_ms": 17342.0,
+      "input_tokens": 16703,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"result\":{\"error\":\"AWS geo-places Service error: An error occurred (AccessDeniedException) when calling the Geocode operation: authentication failed: The security token included in the request is invalid.\"}}",
+      "elapsed_ms": 19680.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "aws-location__search_places"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "count": 1,
+            "query": "Eiffel Tower Paris"
+          },
+          "name": "brave-search__brave_local_search"
+        }
+      ],
+      "elapsed_ms": 23272.0,
+      "input_tokens": 23316,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Error: Brave API error: 422 \n{\"error\":{\"code\":\"SUBSCRIPTION_TOKEN_INVALID\",\"detail\":\"The provided subscription token is invalid.\",\"meta\":{\"component\":\"authentication\"},\"status\":422},\"type\":\"ErrorResponse\"}",
+      "elapsed_ms": 23411.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "brave-search__brave_local_search"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 28948.0,
+      "input_tokens": 30128,
+      "kind": "assistant",
+      "text": "I couldn't get the Eiffel Tower's coordinates because all three lookup services I tried rejected the request for authentication reasons:\n\n1. **Mapbox search:** failed with \"No access token available.\" The access token isn't set up (no Bearer auth or `MAPBOX_ACCESS_TOKEN`).\n2. **AWS Location search:** failed with `AccessDeniedException`, meaning the security token it used is invalid.\n3. **Brave local search:** failed with error 422 `SUBSCRIPTION_TOKEN_INVALID`.\n\nFrom general knowledge, not from Acme's systems, the Eiffel Tower is at about **48.8584° N, 2.2945° E**. To confirm that through our tools, someone needs to fix the Mapbox, AWS or Brave credentials first."
+    }
+  ],
+  "final_text": "I couldn't get the Eiffel Tower's coordinates because all three lookup services I tried rejected the request for authentication reasons:\n\n1. **Mapbox search:** failed with \"No access token available.\" The access token isn't set up (no Bearer auth or `MAPBOX_ACCESS_TOKEN`).\n2. **AWS Location search:** failed with `AccessDeniedException`, meaning the security token it used is invalid.\n3. **Brave local search:** failed with error 422 `SUBSCRIPTION_TOKEN_INVALID`.\n\nFrom general knowledge, not from Acme's systems, the Eiffel Tower is at about **48.8584° N, 2.2945° E**. To confirm that through our tools, someone needs to fix the Mapbox, AWS or Brave credentials first.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "tool_error",
+      "tool": "mapbox/search_and_geocode_tool"
+    },
+    {
+      "outcome": "ok",
+      "tool": "aws-location/search_places"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "brave-search/brave_local_search"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 4,
+    "input_tokens": 30128,
+    "output_tokens": 796,
+    "cache_read_tokens": 26506,
+    "cache_write_tokens": 3608,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 2572,
+    "invocations": 3,
+    "incorrect_selections": 1,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 28962.7255,
+    "cost_usd": 0.0393172
+  }
+}

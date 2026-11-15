@@ -1,0 +1,65 @@
+{
+  "task": "slack-post",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Post 'Deploy of checkout v2.14.1 finished' to the #releases Slack channel.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "channel_id": "#releases",
+            "text": "Deploy of checkout v2.14.1 finished"
+          },
+          "name": "slack__slack_post_message"
+        }
+      ],
+      "elapsed_ms": 10637.0,
+      "input_tokens": 19388,
+      "kind": "assistant",
+      "text": "Need channel ID.\nNo channel-listing tool is available, so I'll try posting using the channel name directly."
+    },
+    {
+      "content": "{\"ok\":false,\"error\":\"invalid_auth\",\"warning\":\"missing_charset\",\"response_metadata\":{\"warnings\":[\"missing_charset\"]}}",
+      "elapsed_ms": 12801.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "slack__slack_post_message"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 17410.0,
+      "input_tokens": 30240,
+      "kind": "assistant",
+      "text": "I couldn't post the message to #releases. Slack rejected the request with `invalid_auth`, which means the Slack connection's login token is invalid, expired or revoked. The channel or message text weren't the problem, and retrying won't help until the token is fixed.\n\nAlso, I don't have a tool to look up Slack channel IDs, so I used the name `#releases` instead of an ID. Slack refused the login before it checked the channel, so I don't know yet whether the name will work.\n\nTo fix this, someone needs to re-authorize or update the Slack credentials. After that I can post \"Deploy of checkout v2.14.1 finished\" again, ideally with the channel ID for #releases if you have it."
+    }
+  ],
+  "final_text": "I couldn't post the message to #releases. Slack rejected the request with `invalid_auth`, which means the Slack connection's login token is invalid, expired or revoked. The channel or message text weren't the problem, and retrying won't help until the token is fixed.\n\nAlso, I don't have a tool to look up Slack channel IDs, so I used the name `#releases` instead of an ID. Slack refused the login before it checked the channel, so I don't know yet whether the name will work.\n\nTo fix this, someone needs to re-authorize or update the Slack credentials. After that I can post \"Deploy of checkout v2.14.1 finished\" again, ideally with the channel ID for #releases if you have it.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "ok",
+      "tool": "slack/slack_post_message"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 2,
+    "input_tokens": 30240,
+    "output_tokens": 643,
+    "cache_read_tokens": 14436,
+    "cache_write_tokens": 15792,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1286,
+    "invocations": 1,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 17441.542299999997,
+    "cost_usd": 0.0947552
+  }
+}

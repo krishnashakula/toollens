@@ -1,0 +1,313 @@
+{
+  "task": "fetch-example",
+  "arm": "lens",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Fetch https://example.com and tell me the main heading on the page.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "fetch a web page URL content",
+            "limit": 5
+          },
+          "name": "discover_tools"
+        }
+      ],
+      "elapsed_ms": 1162.0,
+      "input_tokens": 1083,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"exa/web_fetch_exa\",\"role\":\"match\",\"summary\":\"Read a webpage's full content as clean markdown\",\"why\":\"matches fetch, web, page, url, content\"},{\"id\":\"kagi/kagi_extract\",\"role\":\"match\",\"summary\":\"Extract the content of a web page as markdown using the Kagi Extract API\",\"why\":\"matches web, page, url, content\"},{\"id\":\"exa/web_search_exa\",\"role\":\"match\",\"summary\":\"Search the web for any topic and get clean, ready-to-use content.\\n\\n      Best for: Finding current information, news, facts, people, compani…\",\"why\":\"matches fetch, web, page, url, content\"},{\"id\":\"apify/fetch-apify-docs\",\"role\":\"match\",\"summary\":\"Fetch the full content of an Apify or Crawlee documentation page by its URL.\\nUse this after finding a relevant page with the search-apify-do…\",\"why\":\"matches fetch, page, url, content\"},{\"id\":\"apify/search-apify-docs\",\"role\":\"match\",\"summary\":\"Search Apify and Crawlee documentation using full-text search.\\nDo not also search the Apify Store unless the user asks to find Actors.\\n\\nYou …\",\"why\":\"matches fetch, web, page, url, content\"}]}",
+      "elapsed_ms": 1166.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "exa/web_fetch_exa"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 2027.0,
+      "input_tokens": 2670,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"annotations\":{\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":true,\"readOnlyHint\":true},\"description\":\"Read a webpage's full content as clean markdown. Use after web_search_exa when highlights are insufficient or to read any URL.\\n\\nBest for: Extracting full content from known URLs. Batch multiple URLs in one call.\\nReturns: Clean text content and metadata from the page(s).\",\"id\":\"exa/web_fetch_exa\",\"input_schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"additionalProperties\":false,\"properties\":{\"maxCharacters\":{\"description\":\"Maximum characters to extract per page (default: 3000)\",\"minimum\":1,\"type\":\"number\"},\"urls\":{\"description\":\"URLs to read. Batch multiple URLs in one call.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"urls\"],\"type\":\"object\"},\"name\":\"web_fetch_exa\",\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:01.943Z\",\"last_seen\":\"2026-11-07T05:41:53.356Z\",\"schema_hash\":\"2b7508c163cc0a55\",\"server\":\"exa\"},\"schema_hash\":\"2b7508c163cc0a55\",\"server\":\"exa\"}",
+      "elapsed_ms": 2029.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "urls": [
+                "https://example.com"
+              ]
+            },
+            "tool_id": "exa/web_fetch_exa"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 3200.0,
+      "input_tokens": 4798,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "web_fetch_exa error (401): API key must be provided as an argument or as an environment variable (EXA_API_KEY)\nTimestamp: 2026-11-07T05:42:25.683Z",
+      "elapsed_ms": 5901.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "kagi/kagi_extract"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 6980.0,
+      "input_tokens": 7101,
+      "kind": "assistant",
+      "text": "Try Kagi."
+    },
+    {
+      "content": "{\"description\":\"Extract the content of a web page as markdown using the Kagi Extract API. Use this to read the full content of a page when needed.\",\"id\":\"kagi/kagi_extract\",\"input_schema\":{\"additionalProperties\":false,\"properties\":{\"url\":{\"description\":\"The HTTPS URL of the page to extract content from.\",\"type\":\"string\"}},\"required\":[\"url\"],\"type\":\"object\"},\"name\":\"kagi_extract\",\"output_schema\":{\"properties\":{\"result\":{\"type\":\"string\"}},\"required\":[\"result\"],\"type\":\"object\",\"x-fastmcp-wrap-result\":true},\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:02.119Z\",\"last_seen\":\"2026-11-07T05:41:53.415Z\",\"schema_hash\":\"4faff34936fc5df5\",\"server\":\"kagi\"},\"schema_hash\":\"4faff34936fc5df5\",\"server\":\"kagi\"}",
+      "elapsed_ms": 6982.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "url": "https://example.com"
+            },
+            "tool_id": "kagi/kagi_extract"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 8183.0,
+      "input_tokens": 9816,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Error calling tool 'kagi_extract': No Kagi API key found. Send `Authorization: Bearer <key>` or set KAGI_API_KEY.",
+      "elapsed_ms": 11568.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "HTTP GET a URL and return HTML, or browser navigate to page",
+            "limit": 8
+          },
+          "name": "discover_tools"
+        }
+      ],
+      "elapsed_ms": 13195.0,
+      "input_tokens": 12691,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"amazon-bedrock-agentcore/browser_navigate\",\"role\":\"match\",\"summary\":\"Navigate to a URL in the browser.\\n\\nLoads the specified URL and returns an accessibility tree snapshot\\nof the loaded page, including pages th…\",\"why\":\"matches http, url, return, browser, navigat, page\"},{\"id\":\"amazon-bedrock-agentcore/start_browser_session\",\"role\":\"dependency\",\"summary\":\"Start a cloud browser session via Amazon Bedrock AgentCore.\\n\\nCreates an isolated browser session running in a Firecracker microVM.\\nReturns t…\",\"why\":\"provides `session_id` that amazon-bedrock-agentcore/browser_navigate requires\"},{\"id\":\"playwright/browser_navigate\",\"role\":\"match\",\"summary\":\"Navigate to a URL\",\"why\":\"matches url, browser, navigat\"},{\"id\":\"brightdata/scraping_browser_navigate\",\"role\":\"match\",\"summary\":\"Navigate a scraping browser session to a new URL\",\"why\":\"matches url, browser, navigat\"},{\"id\":\"amazon-bedrock-agentcore/browser_navigate_back\",\"role\":\"match\",\"summary\":\"Navigate back in browser history.\\n\\nReturns an accessibility tree snapshot of the previous page.\\n\",\"why\":\"matches return, browser, navigat, page\"},{\"id\":\"amazon-bedrock-agentcore/browser_navigate_forward\",\"role\":\"match\",\"summary\":\"Navigate forward in browser history.\\n\\nReturns an accessibility tree snapshot of the next page.\\n\",\"why\":\"matches return, browser, navigat, page\"},{\"id\":\"brightdata/scraping_browser_get_html\",\"role\":\"match\",\"summary\":\"Get the HTML content of the current page\",\"why\":\"matches get, html, browser, page\"},{\"id\":\"playwright/browser_navigate_back\",\"role\":\"match\",\"summary\":\"Go back to the previous page in the history\",\"why\":\"matches browser, navigat, page\"}]}",
+      "elapsed_ms": 13205.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "playwright/browser_navigate"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 14095.0,
+      "input_tokens": 16370,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"annotations\":{\"destructiveHint\":true,\"openWorldHint\":true,\"readOnlyHint\":false,\"title\":\"Navigate to a URL\"},\"description\":\"Navigate to a URL\",\"id\":\"playwright/browser_navigate\",\"input_schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"additionalProperties\":false,\"properties\":{\"url\":{\"description\":\"The URL to navigate to\",\"type\":\"string\"}},\"required\":[\"url\"],\"type\":\"object\"},\"name\":\"browser_navigate\",\"permission\":{\"decision\":\"deny\",\"rule\":\"denyDestructive (server marks this tool destructive)\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:02.195Z\",\"last_seen\":\"2026-11-07T05:41:53.520Z\",\"schema_hash\":\"8a2ccf3b8b9c84b3\",\"server\":\"playwright\"},\"schema_hash\":\"8a2ccf3b8b9c84b3\",\"server\":\"playwright\"}",
+      "elapsed_ms": 14096.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "brightdata/scraping_browser_navigate"
+          },
+          "name": "inspect_tool"
+        },
+        {
+          "input": {
+            "tool_id": "amazon-bedrock-agentcore/browser_navigate"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 15679.0,
+      "input_tokens": 20460,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"annotations\":{\"destructiveHint\":false,\"openWorldHint\":true,\"readOnlyHint\":true,\"title\":\"Browser Navigate\"},\"description\":\"Navigate a scraping browser session to a new URL\",\"id\":\"brightdata/scraping_browser_navigate\",\"input_schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"additionalProperties\":false,\"properties\":{\"country\":{\"description\":\"Optional 2-letter ISO country code to route the browser session (e.g., \\\"US\\\", \\\"GB\\\")\",\"pattern\":\"^[A-Za-z]{2}$\",\"type\":\"string\"},\"url\":{\"description\":\"The URL to navigate to\",\"type\":\"string\"}},\"required\":[\"url\"],\"type\":\"object\"},\"name\":\"scraping_browser_navigate\",\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:30:27.083Z\",\"last_seen\":\"2026-11-07T05:41:53.047Z\",\"schema_hash\":\"da26e4907a182271\",\"server\":\"brightdata\"},\"schema_hash\":\"da26e4907a182271\",\"server\":\"brightdata\"}",
+      "elapsed_ms": 15681.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "content": "{\"description\":\"Navigate to a URL in the browser.\\n\\nLoads the specified URL and returns an accessibility tree snapshot\\nof the loaded page, including pages that return non-2xx HTTP status\\ncodes (e.g., 404, 500). Use the element refs in the snapshot for\\nsubsequent interaction tools.\\n\",\"id\":\"amazon-bedrock-agentcore/browser_navigate\",\"input_schema\":{\"properties\":{\"session_id\":{\"description\":\"Browser session identifier\",\"title\":\"Session Id\",\"type\":\"string\"},\"url\":{\"description\":\"URL to navigate to\",\"title\":\"Url\",\"type\":\"string\"}},\"required\":[\"session_id\",\"url\"],\"title\":\"browser_navigateArguments\",\"type\":\"object\"},\"name\":\"browser_navigate\",\"output_schema\":{\"properties\":{\"result\":{\"title\":\"Result\",\"type\":\"string\"}},\"required\":[\"result\"],\"title\":\"browser_navigateOutput\",\"type\":\"object\"},\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:00.804Z\",\"last_seen\":\"2026-11-07T05:41:52.490Z\",\"schema_hash\":\"166dbeacdeb165fe\",\"server\":\"amazon-bedrock-agentcore\"},\"schema_hash\":\"166dbeacdeb165fe\",\"server\":\"amazon-bedrock-agentcore\"}",
+      "elapsed_ms": 15682.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "url": "https://example.com"
+            },
+            "tool_id": "brightdata/scraping_browser_navigate"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 16942.0,
+      "input_tokens": 25654,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Error retrieving browser credentials: Request failed with status code 401",
+      "elapsed_ms": 19370.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "amazon-bedrock-agentcore/start_browser_session"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 20593.0,
+      "input_tokens": 30981,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"description\":\"Start a cloud browser session via Amazon Bedrock AgentCore.\\n\\nCreates an isolated browser session running in a Firecracker microVM.\\nReturns the session ID and automation stream URL for subsequent browser\\ninteraction tools.\\n\\nUsage:\\n1. Call this tool first to start a browser session.\\n2. Use the returned session_id with browser interaction tools\\n   (browser_navigate, browser_click, browser_snapshot, etc.).\\n3. Call stop_browser_session when done.\\n\",\"id\":\"amazon-bedrock-agentcore/start_browser_session\",\"input_schema\":{\"$defs\":{\"BasicAuth\":{\"description\":\"HTTP Basic Auth credentials stored in Secrets Manager.\\n\\nAttributes:\\n    secret_arn: ARN of the Secrets Manager secret containing\\n        {\\\"username\\\": \\\"...\\\", \\\"password\\\": \\\"...\\\"} JSON\",\"properties\":{\"secret_arn\":{\"title\":\"Secret Arn\",\"type\":\"string\"}},\"required\":[\"secret_arn\"],\"title\":\"BasicAuth\",\"type\":\"object\"},\"BrowserExtension\":{\"description\":\"A browser extension to load into a session.\\n\\nAttributes:\\n    s3_location: S3 location of the extension package\",\"properties\":{\"s3_location\":{\"$ref\":\"#/$defs/ExtensionS3Location\"}},\"required\":[\"s3_location\"],\"title\":\"BrowserExtension\",\"type\":\"object\"},\"ExtensionS3Location\":{\"description\":\"S3 location for a browser extension.\\n\\nAttributes:\\n    bucket: S3 bucket name\\n    prefix: S3 key prefix for the extension\\n    version_id: Optional S3 object version ID\",\"properties\":{\"bucket\":{\"title\":\"Bucket\",\"type\":\"string\"},\"prefix\":{\"title\":\"Prefix\",\"type\":\"string\"},\"version_id\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"title\":\"Version Id\"}},\"required\":[\"bucket\",\"prefix\"],\"title\":\"ExtensionS3Location\",\"type\":\"object\"},\"ExternalProxy\":{\"description\":\"Configuration for an external proxy server.\\n\\nAttributes:\\n    server: Proxy server hostname\\n    port: Proxy server port\\n    domain_patterns: Domain patterns to route through this proxy\\n    credentials: Optional credentials for proxy authentication\",\"properties\":{\"credentials\":{\"anyOf\":[{\"$ref\":\"#/$defs/ProxyCredentials\"},{\"type\":\"null\"}],\"default\":null},\"domain_patterns\":{\"anyOf\":[{\"items\":{\"type\":\"string\"},\"type\":\"array\"},{\"type\":\"null\"}],\"default\":null,\"title\":\"Domain Patterns\"},\"port\":{\"title\":\"Port\",\"type\":\"integer\"},\"server\":{\"title\":\"Server\",\"type\":\"string\"}},\"required\":[\"server\",\"port\"],\"title\":\"ExternalProxy\",\"type\":\"object\"},\"ProfileConfiguration\":{\"description\":\"Profile configuration for persisting browser state across sessions.\\n\\nAttributes:\\n    profile_identifier: Identifier for the browser profile\",\"properties\":{\"profile_identifier\":{\"title\":\"Profile Identifier\",\"type\":\"string\"}},\"required\":[\"profile_identifier\"],\"title\":\"ProfileConfiguration\",\"type\":\"object\"},\"ProxyConfiguration\":{\"description\":\"Proxy configuration for routing browser traffic through external proxy servers.\\n\\nAttributes:\\n    proxies: List of external proxy configurations\\n    bypass_patterns: Domain patterns that bypass all proxies\",\"properties\":{\"bypass_patterns\":{\"anyOf\":[{\"items\":{\"type\":\"string\"},\"type\":\"array\"},{\"type\":\"null\"}],\"default\":null,\"title\":\"Bypass Patterns\"},\"proxies\":{\"items\":{\"$ref\":\"#/$defs/ExternalProxy\"},\"title\":\"Proxies\",\"type\":\"array\"}},\"required\":[\"proxies\"],\"title\":\"ProxyConfiguration\",\"type\":\"object\"},\"ProxyCredentials\":{\"description\":\"Credentials for authenticating with a proxy server.\\n\\nCurrently supports HTTP Basic Auth. Modeled as a union to allow\\nfuture credential types (bearer token, mTLS, etc.) without breaking changes.\\n\\nAttributes:\\n    basic_auth: HTTP Basic Auth credentials via Secrets Manager\",\"properties\":{\"basic_auth\":{\"anyOf\":[{\"$ref\":\"#/$defs/BasicAuth\"},{\"type\":\"null\"}],\"default\":null}},\"title\":\"ProxyCredentials\",\"type\":\"object\"}},\"properties\":{\"browser_identifier\":{\"default\":\"aws.browser.v1\",\"description\":\"AgentCore browser resource identifier. Use \\\"aws.browser.v1\\\" for the default browser.\",\"title\":\"Browser Identifier\",\"type\":\"string\"},\"extensions\":{\"anyOf\":[{\"items\":{\"$ref\":\"#/$defs/BrowserExtension\"},\"type\":\"array\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"List of browser extensions to load from S3 into the session.\",\"title\":\"Extensions\"},\"profile_configuration\":{\"anyOf\":[{\"$ref\":\"#/$defs/ProfileConfiguration\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"Profile configuration for persisting cookies and local storage across sessions. Pass a profile identifier created via the AgentCore control plane.\"},\"proxy_configuration\":{\"anyOf\":[{\"$ref\":\"#/$defs/ProxyConfiguration\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"Proxy configuration for routing browser traffic through external proxy servers. Supports multiple proxies with domain-based routing and bypass rules.\"},\"region\":{\"default\":\"us-east-1\",\"description\":\"AWS region for AgentCore APIs\",\"title\":\"Region\",\"type\":\"string\"},\"timeout_seconds\":{\"default\":900,\"description\":\"Session idle timeout in seconds — the session expires after this many seconds of inactivity (no tool calls). Default 900 (15 min), max 28800 (8 hours). Active sessions persist as long as there is interaction within each timeout window.\",\"title\":\"Timeout Seconds\",\"type\":\"integer\"},\"viewport_height\":{\"default\":819,\"description\":\"Browser viewport height in pixels\",\"title\":\"Viewport Height\",\"type\":\"integer\"},\"viewport_width\":{\"default\":1456,\"description\":\"Browser viewport width in pixels\",\"title\":\"Viewport Width\",\"type\":\"integer\"}},\"title\":\"start_browser_sessionArguments\",\"type\":\"object\"},\"name\":\"start_browser_session\",\"output_schema\":{\"description\":\"Response from starting or getting a browser session.\",\"properties\":{\"automation_stream_url\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"WebSocket URL for browser automation via CDP\",\"title\":\"Automation Stream Url\"},\"browser_identifier\":{\"description\":\"Browser resource identifier\",\"title\":\"Browser Identifier\",\"type\":\"string\"},\"created_at\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"ISO 8601 creation timestamp\",\"title\":\"Created At\"},\"live_view_url\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"URL for live browser view stream\",\"title\":\"Live View Url\"},\"message\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"Informational message\",\"title\":\"Message\"},\"session_id\":{\"description\":\"Unique session identifier\",\"title\":\"Session Id\",\"type\":\"string\"},\"status\":{\"description\":\"Session status (e.g., INITIALIZING, READY, ACTIVE, TERMINATED)\",\"title\":\"Status\",\"type\":\"string\"},\"viewport_height\":{\"anyOf\":[{\"type\":\"integer\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"Browser viewport height in pixels\",\"title\":\"Viewport Height\"},\"viewport_width\":{\"anyOf\":[{\"type\":\"integer\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"Browser viewport width in pixels\",\"title\":\"Viewport Width\"}},\"required\":[\"session_id\",\"status\",\"browser_identifier\"],\"title\":\"BrowserSessionResponse\",\"type\":\"object\"},\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:00.752Z\",\"last_seen\":\"2026-11-07T05:41:52.487Z\",\"schema_hash\":\"5faa22e8791472c3\",\"server\":\"amazon-bedrock-agentcore\"},\"schema_hash\":\"5faa22e8791472c3\",\"server\":\"amazon-bedrock-agentcore\"}",
+      "elapsed_ms": 20596.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {},
+            "tool_id": "amazon-bedrock-agentcore/start_browser_session"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 21795.0,
+      "input_tokens": 39352,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Error executing tool start_browser_session",
+      "elapsed_ms": 27293.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 31887.0,
+      "input_tokens": 47842,
+      "kind": "assistant",
+      "text": "I couldn't fetch https://example.com, so I can't tell you the page's main heading. All five ways I tried were blocked or failed:\n\n1. **`exa/web_fetch_exa`**: rejected with a 401 error because no Exa API key is set (`EXA_API_KEY`).\n2. **`kagi/kagi_extract`**: rejected because no Kagi API key is set (`KAGI_API_KEY`).\n3. **`brightdata/scraping_browser_navigate`**: failed with a 401 error when getting the browser login credentials.\n4. **`amazon-bedrock-agentcore/start_browser_session`**: the tool returned a general execution error with no details, so I couldn't open a browser session to load the page.\n5. **`playwright/browser_navigate`**: I didn't run it because the gateway's permission policy blocks it. That tool is marked as one that can change things, and the policy doesn't allow those.\n\nTo get this working, someone would need to add an Exa or Kagi API key, fix the Bright Data login, look into the AgentCore browser session error, or allow the Playwright tool. I can try again once any of those is done."
+    }
+  ],
+  "final_text": "I couldn't fetch https://example.com, so I can't tell you the page's main heading. All five ways I tried were blocked or failed:\n\n1. **`exa/web_fetch_exa`**: rejected with a 401 error because no Exa API key is set (`EXA_API_KEY`).\n2. **`kagi/kagi_extract`**: rejected because no Kagi API key is set (`KAGI_API_KEY`).\n3. **`brightdata/scraping_browser_navigate`**: failed with a 401 error when getting the browser login credentials.\n4. **`amazon-bedrock-agentcore/start_browser_session`**: the tool returned a general execution error with no details, so I couldn't open a browser session to load the page.\n5. **`playwright/browser_navigate`**: I didn't run it because the gateway's permission policy blocks it. That tool is marked as one that can change things, and the policy doesn't allow those.\n\nTo get this working, someone would need to add an Exa or Kagi API key, fix the Bright Data login, look into the AgentCore browser session error, or allow the Playwright tool. I can try again once any of those is done.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "tool_error",
+      "tool": "exa/web_fetch_exa"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "kagi/kagi_extract"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "brightdata/scraping_browser_navigate"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "amazon-bedrock-agentcore/start_browser_session"
+    }
+  ],
+  "metrics": {
+    "completed": false,
+    "requests": 12,
+    "input_tokens": 47842,
+    "output_tokens": 1489,
+    "cache_read_tokens": 39328,
+    "cache_write_tokens": 8488,
+    "tool_schema_tokens_per_request": 951,
+    "tool_schema_tokens_total": 11412,
+    "invocations": 4,
+    "incorrect_selections": 4,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 2,
+    "discovery_latency_ms_mean": 5.4153,
+    "first_pick_correct": false,
+    "wall_ms": 31886.5967,
+    "cost_usd": 0.0801896
+  }
+}

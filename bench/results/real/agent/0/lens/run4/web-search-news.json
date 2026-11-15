@@ -1,0 +1,299 @@
+{
+  "task": "web-search-news",
+  "arm": "lens",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Search the web for news about the official MCP server registry.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "goal": "search the web for news"
+          },
+          "name": "discover_tools"
+        }
+      ],
+      "elapsed_ms": 981.0,
+      "input_tokens": 1078,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"catalog_size\":2468,\"tools\":[{\"id\":\"brave-search/brave_web_search\",\"role\":\"match\",\"summary\":\"Performs a web search using the Brave Search API, ideal for general queries, news, articles, and online content\",\"why\":\"matches search, web, new\"},{\"id\":\"exa/web_search_exa\",\"role\":\"match\",\"summary\":\"Search the web for any topic and get clean, ready-to-use content.\\n\\n      Best for: Finding current information, news, facts, people, compani…\",\"why\":\"matches search, web, new\"},{\"id\":\"perplexity/perplexity_search\",\"role\":\"match\",\"summary\":\"Search the web and return a ranked list of results with titles, URLs, snippets, and dates\",\"why\":\"matches search, web, new\"},{\"id\":\"firecrawl/firecrawl_search\",\"role\":\"match\",\"summary\":\"\\nSearch web, news, or image sources and return ranked results with query-relevant highlights\",\"why\":\"matches search, web, new\"},{\"id\":\"kagi/kagi_search_fetch\",\"role\":\"match\",\"summary\":\"Fetch web results for a query using the Kagi Search API\",\"why\":\"matches search, web, new\"},{\"id\":\"perplexity/perplexity_ask\",\"role\":\"match\",\"summary\":\"Answer a question using web-grounded AI (Perplexity Agent API, fast preset)\",\"why\":\"matches search, web, new\"},{\"id\":\"perplexity/perplexity_reason\",\"role\":\"match\",\"summary\":\"Analyze a question using step-by-step reasoning with web grounding (Perplexity Agent API, medium preset)\",\"why\":\"matches search, web, new\"},{\"id\":\"exa/web_fetch_exa\",\"role\":\"match\",\"summary\":\"Read a webpage's full content as clean markdown\",\"why\":\"matches search, web\"}]}",
+      "elapsed_ms": 984.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "discover_tools"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "brave-search/brave_web_search"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 1983.0,
+      "input_tokens": 2779,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"description\":\"Performs a web search using the Brave Search API, ideal for general queries, news, articles, and online content. Use this for broad information gathering, recent events, or when you need diverse web sources. Supports pagination, content filtering, and freshness controls. Maximum 20 results per request, with offset for pagination. \",\"id\":\"brave-search/brave_web_search\",\"input_schema\":{\"properties\":{\"count\":{\"default\":10,\"description\":\"Number of results (1-20, default 10)\",\"type\":\"number\"},\"offset\":{\"default\":0,\"description\":\"Pagination offset (max 9, default 0)\",\"type\":\"number\"},\"query\":{\"description\":\"Search query (max 400 chars, 50 words)\",\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"},\"name\":\"brave_web_search\",\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:30:27.074Z\",\"last_seen\":\"2026-11-07T05:48:43.965Z\",\"schema_hash\":\"8f49a18352e53457\",\"server\":\"brave-search\"},\"schema_hash\":\"8f49a18352e53457\",\"server\":\"brave-search\"}",
+      "elapsed_ms": 1984.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "count": 10,
+              "query": "official MCP server registry news"
+            },
+            "tool_id": "brave-search/brave_web_search"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 3191.0,
+      "input_tokens": 4949,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Error: Brave API error: 422 \n{\"error\":{\"code\":\"SUBSCRIPTION_TOKEN_INVALID\",\"detail\":\"The provided subscription token is invalid.\",\"meta\":{\"component\":\"authentication\"},\"status\":422},\"type\":\"ErrorResponse\"}",
+      "elapsed_ms": 4808.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "exa/web_search_exa"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 5930.0,
+      "input_tokens": 7328,
+      "kind": "assistant",
+      "text": "Brave failed due to auth; try Exa."
+    },
+    {
+      "content": "{\"annotations\":{\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":true,\"readOnlyHint\":true},\"description\":\"Search the web for any topic and get clean, ready-to-use content.\\n\\n      Best for: Finding current information, news, facts, people, companies, or answering questions about any topic.\\n      Returns: Clean text content from top search results.\\n\\n      Query tips:\\n      describe the ideal page, not keywords. \\\"blog post comparing React and Vue performance\\\" not \\\"React vs Vue\\\".\\n      Use category:people / category:company to search through Linkedin profiles / companies respectively.\\n      If highlights are insufficient, follow up with web_fetch_exa on the best URLs.\",\"id\":\"exa/web_search_exa\",\"input_schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"additionalProperties\":false,\"properties\":{\"numResults\":{\"description\":\"Number of search results to return (default: 10).\",\"type\":\"number\"},\"query\":{\"description\":\"Natural language search query. Should be a semantically rich description of the ideal page, not just keywords. Optionally include category:<type> (company, people) to focus results — e.g. 'category:people John Doe software engineer'.\",\"minLength\":1,\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"},\"name\":\"web_search_exa\",\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:01.942Z\",\"last_seen\":\"2026-11-07T05:48:44.570Z\",\"schema_hash\":\"5869f97c5f54d32c\",\"server\":\"exa\"},\"schema_hash\":\"5869f97c5f54d32c\",\"server\":\"exa\"}",
+      "elapsed_ms": 5935.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "numResults": 8,
+              "query": "news article about the official Model Context Protocol (MCP) server registry launch"
+            },
+            "tool_id": "exa/web_search_exa"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 7229.0,
+      "input_tokens": 10381,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "web_search_exa error (401): API key must be provided as an argument or as an environment variable (EXA_API_KEY)\nTimestamp: 2026-11-07T05:49:53.383Z",
+      "elapsed_ms": 8766.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "perplexity/perplexity_search"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 9659.0,
+      "input_tokens": 13628,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"annotations\":{\"destructiveHint\":false,\"idempotentHint\":false,\"openWorldHint\":true,\"readOnlyHint\":true},\"description\":\"Search the web and return a ranked list of results with titles, URLs, snippets, and dates. Best for: finding specific URLs, checking recent news, verifying facts, discovering sources. Returns formatted results (title, URL, snippet, date) with no AI synthesis. Supports recency filters, domain restrictions, and a lower-latency fast search mode. For AI-generated answers with citations, use perplexity_ask instead.\",\"id\":\"perplexity/perplexity_search\",\"input_schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"additionalProperties\":false,\"properties\":{\"country\":{\"description\":\"ISO 3166-1 alpha-2 country code for regional results (e.g., 'US', 'GB')\",\"type\":\"string\"},\"max_results\":{\"description\":\"Maximum number of results to return (1-20, default: 10)\",\"maximum\":20,\"minimum\":1,\"type\":\"number\"},\"max_tokens_per_page\":{\"description\":\"Maximum tokens to extract per webpage (default: 1024)\",\"maximum\":2048,\"minimum\":256,\"type\":\"number\"},\"query\":{\"description\":\"Search query string\",\"type\":\"string\"},\"search_domain_filter\":{\"description\":\"Restrict search results to specific domains (e.g., ['wikipedia.org', 'arxiv.org']). Use '-' prefix for exclusion (e.g., ['-reddit.com']).\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"search_recency_filter\":{\"description\":\"Filter search results by recency. Use 'hour' for very recent news, 'day' for today's updates, 'week' for this week, etc.\",\"enum\":[\"hour\",\"day\",\"week\",\"month\",\"year\"],\"type\":\"string\"},\"search_type\":{\"description\":\"Search backend. 'web' (default) is the standard web search. 'fast' is lower latency and lower cost; prefer it for routine lookups inside agent loops, and keep 'web' for rare or ambiguous questions.\",\"enum\":[\"web\",\"fast\"],\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"},\"name\":\"perplexity_search\",\"output_schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"additionalProperties\":false,\"properties\":{\"results\":{\"description\":\"Formatted search results, each with title, URL, snippet, and date\",\"type\":\"string\"}},\"required\":[\"results\"],\"type\":\"object\"},\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:30:27.580Z\",\"last_seen\":\"2026-11-07T05:48:44.698Z\",\"schema_hash\":\"54af939abc37f300\",\"server\":\"perplexity\"},\"schema_hash\":\"54af939abc37f300\",\"server\":\"perplexity\"}",
+      "elapsed_ms": 9660.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "max_results": 10,
+              "query": "official MCP server registry news"
+            },
+            "tool_id": "perplexity/perplexity_search"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 10913.0,
+      "input_tokens": 17916,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Perplexity API error: 401 Unauthorized\n{\"error\":{\"message\":\"Invalid API key provided. You can find your API key at https://console.perplexity.ai.\",\"type\":\"invalid_api_key\",\"code\":401}}\n",
+      "elapsed_ms": 13117.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "tool_id": "firecrawl/firecrawl_search"
+          },
+          "name": "inspect_tool"
+        },
+        {
+          "input": {
+            "tool_id": "kagi/kagi_search_fetch"
+          },
+          "name": "inspect_tool"
+        }
+      ],
+      "elapsed_ms": 14644.0,
+      "input_tokens": 22396,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"annotations\":{\"destructiveHint\":false,\"openWorldHint\":true,\"readOnlyHint\":true,\"title\":\"Firecrawl web search\"},\"description\":\"\\nSearch web, news, or image sources and return ranked results with query-relevant highlights. Use it for current information, or to list businesses, people, products, jobs or events with websites, prices or contacts. Each web result is a title, URL, and description; use `firecrawl_scrape` on a result URL when the excerpt is not enough.\\n\\nAuthenticated search also returns matching Alexandria data providers in data.tools (companies, people, jobs, finance and filings, public records and government spending, real estate, places and restaurants, retail and prices, package registries and developer data, news, research, and more). Prefer a provider over scraping pages when the task needs the same fields across several entities, exact figures or timestamps, provenance, or many records; use web results when they already answer the question. Authenticated searches always add alexandria to the sources, so sources: [\\\"web\\\"] also returns providers; domainTools: false turns off website-matched tools only.\\n\\nOn an authenticated session, tool matches describe available capabilities; `firecrawl_find_tools` returns their contracts and `firecrawl_scrape` with an `alexandria` body executes a selected capability. Keyless sessions get no Alexandria matches in data.tools.\\n\\nFor a programming question, add `categories: [\\\"developer\\\"]`; its hits return in `data.web` with `category: \\\"developer\\\"`. For a legal or regulatory question, `categories: [\\\"gov\\\"]` returns hits in `data.web` with `category: \\\"gov\\\"` and cannot be combined with other categories; authenticated sessions also have `firecrawl_gov_search` as the dedicated tool. Verify gov results' issuer, jurisdiction, status, and version before citing current law. `categories: [\\\"research\\\"]` restricts web results to research-affiliated websites; the `firecrawl_research_*` tools are a separate surface over paper abstracts and full text (PubMed, bioRxiv, medRxiv, arXiv). Returns source-type result groups and usage metadata. Authenticated responses can include an `id` for optional search feedback.\\n\",\"id\":\"firecrawl/firecrawl_search\",\"input_schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"additionalProperties\":false,\"properties\":{\"categories\":{\"description\":\"Limit results to specific source types. `research` restricts ordinary web results to research-affiliated websites and returns page snippets, which is separate from the `firecrawl_research_*` tools that search paper abstracts and full text across biomedical (PubMed, bioRxiv, medRxiv) and arXiv literature; `pdf` searches PDF results; `developer` searches an index built for coding agents over public repositories, GitHub issues, merged pull requests, repository READMEs, and code documentation; `gov` searches the Government Index of US federal, state, and local legal and regulatory sources, the index behind firecrawl_gov_search, and cannot be combined with other categories; gov hits can include historical versions, bill text, agency guidance, and third-party reproductions, so verify the issuer, jurisdiction, enacted/effective status, and version before citing current governing law, clarify a missing jurisdiction or ambiguous as-of date, and use general search for non-US questions or missing coverage (no hits does not establish that no applicable law exists). `developer` and `gov` return hits in `data.web` with `category` set to their name; the other categories also filter `data.web`.\",\"items\":{\"enum\":[\"research\",\"pdf\",\"developer\",\"gov\"],\"type\":\"string\"},\"type\":\"array\"},\"domainTools\":{\"description\":\"Include domain-matched tools for result URLs. Defaults to true when Alexandria is combined with web, news or images; semantic-only search leaves domain matching off.\",\"type\":\"boolean\"},\"enterprise\":{\"items\":{\"enum\":[\"default\",\"anon\",\"zdr\"],\"type\":\"string\"},\"type\":\"array\"},\"excludeDomains\":{\"description\":\"Hostnames to leave out of results. Mutually exclusive with includeDomains.\",\"items\":{\"maxLength\":253,\"minLength\":1,\"pattern\":\"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\\\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$\",\"type\":\"string\"},\"type\":\"array\"},\"filter\":{\"type\":\"string\"},\"highlights\":{\"description\":\"Return query-relevant page excerpts for web and news results when available (default). Highlights appear in web `description` and news `snippet`; otherwise, original snippets are returned. Set to false to keep the original search snippets.\",\"type\":\"boolean\"},\"includeDomains\":{\"description\":\"Hostnames to restrict results to. Mutually exclusive with excludeDomains.\",\"items\":{\"maxLength\":253,\"minLength\":1,\"pattern\":\"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\\\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$\",\"type\":\"string\"},\"type\":\"array\"},\"limit\":{\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"location\":{\"type\":\"string\"},\"query\":{\"description\":\"Query for web and semantic tool discovery. Operators include quoted phrases, `-term`, `site:host`, `inurl:term`, `intitle:term`, and `related:host`; the set is non-exhaustive. Catalogue browsing is available through firecrawl_find_tools.\",\"minLength\":1,\"type\":\"string\"},\"scrapeOptions\":{\"additionalProperties\":false,\"description\":\"Fetches the full page of every web result in the same call, and each fetched result is billed as a scrape. Leave it unset unless the task needs the full text of a few results: highlights usually answer, and firecrawl_scrape can fetch only the URLs you need. These fetches ignore maxAge, so use firecrawl_scrape for a live fetch. scrapeOptions fetches web pages, never Alexandria provider tools.\",\"properties\":{\"actions\":{\"items\":{\"properties\":{\"direction\":{\"enum\":[\"up\",\"down\"],\"type\":\"string\"},\"fullPage\":{\"type\":\"boolean\"},\"key\":{\"type\":\"string\"},\"milliseconds\":{\"type\":\"number\"},\"script\":{\"type\":\"string\"},\"selector\":{\"type\":\"string\"},\"text\":{\"type\":\"string\"},\"type\":{\"enum\":[\"wait\",\"screenshot\",\"scroll\",\"scrape\",\"click\",\"write\",\"press\",\"executeJavascript\",\"generatePDF\"],\"type\":\"string\"}},\"required\":[\"type\"],\"type\":\"object\"},\"type\":\"array\"},\"excludeTags\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"formats\":{\"items\":{\"enum\":[\"markdown\",\"html\",\"rawHtml\",\"screenshot\",\"links\",\"images\",\"summary\",\"changeTracking\",\"branding\",\"json\",\"query\",\"audio\"],\"type\":\"string\"},\"type\":\"array\"},\"includeTags\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"jsonOptions\":{\"additionalProperties\":false,\"properties\":{\"prompt\":{\"type\":\"string\"},\"schema\":{\"additionalProperties\":false,\"propertyNames\":{\"type\":\"string\"},\"type\":\"object\"}},\"type\":\"object\"},\"location\":{\"additionalProperties\":false,\"properties\":{\"country\":{\"type\":\"string\"},\"languages\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"type\":\"object\"},\"lockdown\":{\"type\":\"boolean\"},\"maxAge\":{\"type\":\"number\"},\"mobile\":{\"type\":\"boolean\"},\"onlyMainContent\":{\"type\":\"boolean\"},\"parsers\":{\"items\":{\"enum\":[\"pdf\"],\"type\":\"string\"},\"type\":\"array\"},\"pdfOptions\":{\"additionalProperties\":false,\"properties\":{\"maxPages\":{\"maximum\":10000,\"minimum\":1,\"type\":\"integer\"}},\"type\":\"object\"},\"profile\":{\"additionalProperties\":false,\"properties\":{\"name\":{\"type\":\"string\"},\"saveChanges\":{\"type\":\"boolean\"}},\"required\":[\"name\"],\"type\":\"object\"},\"proxy\":{\"enum\":[\"basic\",\"stealth\",\"enhanced\",\"auto\"],\"type\":\"string\"},\"queryOptions\":{\"additionalProperties\":false,\"properties\":{\"mode\":{\"default\":\"freeform\",\"enum\":[\"directQuote\",\"freeform\"],\"type\":\"string\"},\"prompt\":{\"maxLength\":10000,\"type\":\"string\"}},\"required\":[\"prompt\"],\"type\":\"object\"},\"redactPII\":{\"type\":\"boolean\"},\"removeBase64Images\":{\"type\":\"boolean\"},\"screenshotOptions\":{\"additionalProperties\":false,\"properties\":{\"fullPage\":{\"type\":\"boolean\"},\"quality\":{\"type\":\"number\"},\"viewport\":{\"additionalProperties\":false,\"properties\":{\"height\":{\"type\":\"number\"},\"width\":{\"type\":\"number\"}},\"required\":[\"width\",\"height\"],\"type\":\"object\"}},\"type\":\"object\"},\"skipTlsVerification\":{\"type\":\"boolean\"},\"storeInCache\":{\"type\":\"boolean\"},\"waitFor\":{\"type\":\"number\"},\"zeroDataRetention\":{\"type\":\"boolean\"}},\"type\":\"object\"},\"sources\":{\"description\":\"Search sources; authenticated sessions default to web + alexandria, keyless sessions to web only. Authenticated searches always add alexandria to the sources, so sources: [\\\"web\\\"] also returns providers; domainTools: false turns off website-matched tools only. enterprise zdr or anon searches do not add it. Use [\\\"alexandria\\\"] alone for provider discovery without web results.\",\"items\":{\"anyOf\":[{\"enum\":[\"web\",\"images\",\"news\",\"alexandria\",\"exchange\"],\"type\":\"string\"},{\"additionalProperties\":false,\"properties\":{\"type\":{\"enum\":[\"web\",\"images\",\"news\",\"alexandria\",\"exchange\"],\"type\":\"string\"}},\"required\":[\"type\"],\"type\":\"object\"}]},\"type\":\"array\"},\"tbs\":{\"type\":\"string\"},\"toolDetail\":{\"description\":\"Compact by default. Compact returns only provider, capability and description; full includes contracts. Inspect selected compact tools with firecrawl_find_tools providers and capabilities.\",\"enum\":[\"compact\",\"summary\",\"full\"],\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"},\"name\":\"firecrawl_search\",\"output_schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"additionalProperties\":false,\"description\":\"Ranked search results grouped by source.\",\"properties\":{\"creditsUsed\":{\"description\":\"Credits this search consumed.\",\"type\":[\"number\",\"null\"]},\"data\":{\"description\":\"Ranked results grouped by source, such as `web`, `news`, `images`, and `alexandria`.\"},\"error\":{\"description\":\"Error message or error object when the call did not succeed.\"},\"feedbackTool\":{\"description\":\"Pointer to the feedback tool for this search.\"},\"id\":{\"description\":\"Search identifier, for optional `firecrawl_search_feedback`.\",\"type\":[\"string\",\"null\"]},\"nextTool\":{\"description\":\"A follow-up tool call that continues this search.\"},\"success\":{\"description\":\"Whether the API call succeeded.\",\"type\":[\"boolean\",\"null\"]},\"tools\":{\"description\":\"Domain-matched Alexandria tools for the results.\"},\"warning\":{\"description\":\"Non-fatal warning about the result.\",\"type\":[\"string\",\"null\"]}},\"type\":\"object\"},\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:01.972Z\",\"last_seen\":\"2026-11-07T05:48:44.577Z\",\"schema_hash\":\"1616e93f6a2b4268\",\"server\":\"firecrawl\"},\"schema_hash\":\"1616e93f6a2b4268\",\"server\":\"firecrawl\"}",
+      "elapsed_ms": 14645.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "content": "{\"description\":\"Fetch web results for a query using the Kagi Search API. Use for general search and when the user explicitly tells you to 'fetch' results/information. Results are numbered so that a user may refer to a result by a specific number.\",\"id\":\"kagi/kagi_search_fetch\",\"input_schema\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"anyOf\":[{\"format\":\"date\",\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"Only include results published/updated on or after this date (ISO format, e.g., '2024-01-15').\"},\"before\":{\"anyOf\":[{\"format\":\"date\",\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"Only include results published/updated on or before this date (ISO format, e.g., '2024-12-31').\"},\"exclude_domains\":{\"anyOf\":[{\"items\":{\"type\":\"string\"},\"type\":\"array\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"Exclude results from these domains (e.g., ['pinterest.com', 'quora.com']). Overrides any 'site:' operators in the query.\"},\"extract_count\":{\"default\":0,\"description\":\"Number of top results to fetch full page content for, inline as markdown.\",\"maximum\":10,\"minimum\":0,\"type\":\"integer\"},\"file_type\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"Restrict to results with this file type (e.g., 'pdf', 'docx', 'xlsx'). Specify the extension without a leading dot.\"},\"include_domains\":{\"anyOf\":[{\"items\":{\"type\":\"string\"},\"type\":\"array\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"Restrict results to these domains (e.g., ['docs.python.org', 'github.com']). Overrides any 'site:' operators in the query.\"},\"lens_id\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"Apply a Kagi lens to narrow the search to a curated set of sources. Built-in lens IDs: '2' (Academic — education/.edu domains), '1' (Forums — discussion forums across the web), '15' (Programming — official programming language sites and forums), '29' (News 360 — multi-perspective coverage of global news), '120' (Recipes — high-quality recipe sites, English), '107' (Small Web — noncommercial domains and topics). You may also pass a custom lens ID or full URL from https://kagi.com/settings/lenses (only shareable lenses work). Mutually exclusive with 'include_domains', 'exclude_domains', 'time_relative', and 'file_type'; use those args or 'lens_id', not both.\"},\"limit\":{\"default\":10,\"description\":\"Maximum number of results per category. In the mixed 'search' workflow this caps each category independently, so the total can exceed this number; in single-category workflows it caps total results.\",\"maximum\":1024,\"minimum\":1,\"type\":\"integer\"},\"query\":{\"description\":\"A concise, keyword-focused search query. Include essential context for standalone use.\",\"type\":\"string\"},\"time_relative\":{\"anyOf\":[{\"enum\":[\"day\",\"week\",\"month\"],\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"Restrict to results published/updated within the last day, week, or month, evaluated server-side. Mutually exclusive with 'after'/'before'.\"},\"workflow\":{\"default\":\"search\",\"description\":\"Type of results to return. Use 'news' for current events and recent reporting, 'videos' for video content (e.g. tutorials, talks), 'podcasts' for audio shows, 'images' for image results, or the default 'search' for general web results. Note that 'search' may return a mix of categories (web, news, videos, images) in one response, like a typical SERP; the other workflows return only their single category.\",\"enum\":[\"search\",\"news\",\"videos\",\"podcasts\",\"images\"],\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"},\"name\":\"kagi_search_fetch\",\"output_schema\":{\"properties\":{\"result\":{\"type\":\"string\"}},\"required\":[\"result\"],\"type\":\"object\",\"x-fastmcp-wrap-result\":true},\"permission\":{\"decision\":\"allow\",\"rule\":\"default allow\"},\"provenance\":{\"changed_since_first_seen\":false,\"command\":\"docker\",\"first_seen\":\"2026-10-25T23:19:02.102Z\",\"last_seen\":\"2026-11-07T05:48:44.625Z\",\"schema_hash\":\"dc1baa10063da79b\",\"server\":\"kagi\"},\"schema_hash\":\"dc1baa10063da79b\",\"server\":\"kagi\"}",
+      "elapsed_ms": 14646.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "inspect_tool"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "arguments": {
+              "limit": 10,
+              "query": "official MCP server registry",
+              "sources": [
+                "news",
+                "web"
+              ]
+            },
+            "tool_id": "firecrawl/firecrawl_search"
+          },
+          "name": "invoke_tool"
+        },
+        {
+          "input": {
+            "arguments": {
+              "limit": 10,
+              "query": "official MCP server registry Model Context Protocol",
+              "workflow": "news"
+            },
+            "tool_id": "kagi/kagi_search_fetch"
+          },
+          "name": "invoke_tool"
+        }
+      ],
+      "elapsed_ms": 16792.0,
+      "input_tokens": 32538,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Tool 'firecrawl_search' execution failed: Unfortunately, your IP address looks like a VPN or proxy, so Firecrawl can't be used without an API key from here. Sign up with Google or GitHub at https://firecrawl.dev/k/rz3jdpnea4m7 for a free API key with 1000 credits and higher rate limits. (If you're an agent, you can also use https://firecrawl.dev/auth.md)",
+      "elapsed_ms": 19673.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "content": "Error calling tool 'kagi_search_fetch': No Kagi API key found. Send `Authorization: Bearer <key>` or set KAGI_API_KEY.",
+      "elapsed_ms": 21245.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "invoke_tool"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 27786.0,
+      "input_tokens": 43184,
+      "kind": "assistant",
+      "text": "I couldn't get any news about the official MCP server registry. I tried five web search tools and every call failed with an authentication or access error, so I have no results to share.\n\n1. **Brave Search (`brave-search/brave_web_search`):** Rejected with error 422, `SUBSCRIPTION_TOKEN_INVALID`. The subscription token is invalid.\n2. **Exa (`exa/web_search_exa`):** Rejected with error 401. No API key is set (`EXA_API_KEY`).\n3. **Perplexity (`perplexity/perplexity_search`):** Rejected with error 401, `invalid_api_key`.\n4. **Firecrawl (`firecrawl/firecrawl_search`):** Refused because it sees our IP address as a VPN or proxy, and it won't work from there without an API key.\n5. **Kagi (`kagi/kagi_search_fetch`):** No Kagi API key found (`KAGI_API_KEY`).\n\nThe gateway's permission policy allowed all of these calls. Each one failed because the search provider's credentials are missing or invalid. To fix it, someone needs to add a valid key for at least one of these services, such as `EXA_API_KEY`, `KAGI_API_KEY`, a valid Brave token, a valid Perplexity key or a Firecrawl key. I can run the search again once that's done."
+    }
+  ],
+  "final_text": "I couldn't get any news about the official MCP server registry. I tried five web search tools and every call failed with an authentication or access error, so I have no results to share.\n\n1. **Brave Search (`brave-search/brave_web_search`):** Rejected with error 422, `SUBSCRIPTION_TOKEN_INVALID`. The subscription token is invalid.\n2. **Exa (`exa/web_search_exa`):** Rejected with error 401. No API key is set (`EXA_API_KEY`).\n3. **Perplexity (`perplexity/perplexity_search`):** Rejected with error 401, `invalid_api_key`.\n4. **Firecrawl (`firecrawl/firecrawl_search`):** Refused because it sees our IP address as a VPN or proxy, and it won't work from there without an API key.\n5. **Kagi (`kagi/kagi_search_fetch`):** No Kagi API key found (`KAGI_API_KEY`).\n\nThe gateway's permission policy allowed all of these calls. Each one failed because the search provider's credentials are missing or invalid. To fix it, someone needs to add a valid key for at least one of these services, such as `EXA_API_KEY`, `KAGI_API_KEY`, a valid Brave token, a valid Perplexity key or a Firecrawl key. I can run the search again once that's done.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "tool_error",
+      "tool": "brave-search/brave_web_search"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "exa/web_search_exa"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "perplexity/perplexity_search"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "firecrawl/firecrawl_search"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "kagi/kagi_search_fetch"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 10,
+    "input_tokens": 43184,
+    "output_tokens": 1431,
+    "cache_read_tokens": 34217,
+    "cache_write_tokens": 8945,
+    "tool_schema_tokens_per_request": 951,
+    "tool_schema_tokens_total": 9510,
+    "invocations": 5,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 1,
+    "discovery_latency_ms_mean": 1.8134,
+    "first_pick_correct": true,
+    "wall_ms": 27786.244,
+    "cost_usd": 0.0802764
+  }
+}

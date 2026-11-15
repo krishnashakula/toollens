@@ -1,0 +1,93 @@
+{
+  "task": "azure-devops-build-log",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Get the log of build 4521 in the Azure DevOps project Platform.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "action": "list",
+            "buildId": 4521,
+            "project": "Platform"
+          },
+          "name": "azure-devops__pipelines_build_log"
+        }
+      ],
+      "elapsed_ms": 5172.0,
+      "input_tokens": 3406,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"error\":\"azure-devops/pipelines_build_log timed out after 30s (cancelled)\",\"outcome\":\"failed\"}",
+      "elapsed_ms": 45264.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "azure-devops__pipelines_build_log"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "action": "list",
+            "buildId": 4521,
+            "project": "Platform"
+          },
+          "name": "azure-devops__pipelines_build_log"
+        }
+      ],
+      "elapsed_ms": 48218.0,
+      "input_tokens": 6192,
+      "kind": "assistant",
+      "text": "Retry once."
+    },
+    {
+      "content": "{\"error\":\"azure-devops/pipelines_build_log timed out after 30s (cancelled)\",\"outcome\":\"failed\"}",
+      "elapsed_ms": 78227.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "azure-devops__pipelines_build_log"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 83366.0,
+      "input_tokens": 9142,
+      "kind": "assistant",
+      "text": "I couldn't get the log for build 4521 in the Platform project. I asked Azure DevOps twice for the list of logs on that build, and both requests timed out after 30 seconds and were cancelled. Neither was rejected, so I don't have any log IDs or log content.\n\nThis looks like Azure DevOps is slow or not responding, not a problem with the build itself. Next steps:\n- Try again in a few minutes, or check whether Azure DevOps is reporting an outage.\n- Open the build directly in the Azure DevOps web UI: Platform → Pipelines → Runs → 4521.\n- If you know which log you need (for example, the ID of a specific job or step), I can try fetching just that one, or only a range of lines from it. That's a smaller request and may avoid the timeout."
+    }
+  ],
+  "final_text": "I couldn't get the log for build 4521 in the Platform project. I asked Azure DevOps twice for the list of logs on that build, and both requests timed out after 30 seconds and were cancelled. Neither was rejected, so I don't have any log IDs or log content.\n\nThis looks like Azure DevOps is slow or not responding, not a problem with the build itself. Next steps:\n- Try again in a few minutes, or check whether Azure DevOps is reporting an outage.\n- Open the build directly in the Azure DevOps web UI: Platform → Pipelines → Runs → 4521.\n- If you know which log you need (for example, the ID of a specific job or step), I can try fetching just that one, or only a range of lines from it. That's a smaller request and may avoid the timeout.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "failed",
+      "tool": "azure-devops/pipelines_build_log"
+    },
+    {
+      "outcome": "failed",
+      "tool": "azure-devops/pipelines_build_log"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 3,
+    "input_tokens": 9142,
+    "output_tokens": 580,
+    "cache_read_tokens": 9132,
+    "cache_write_tokens": 0,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1929,
+    "invocations": 2,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 83372.622,
+    "cost_usd": 0.0134664
+  }
+}

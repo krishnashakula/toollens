@@ -1,0 +1,81 @@
+{
+  "task": "paypal-invoice",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Create a PayPal invoice for $250 to client@example.com for 'Consulting - October'.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "currency_code": "USD",
+            "items": [
+              {
+                "name": "Consulting - October",
+                "quantity": "1",
+                "unit_amount": {
+                  "currency_code": "USD",
+                  "value": "250.00"
+                }
+              }
+            ],
+            "primary_recipients": [
+              {
+                "billing_info": {
+                  "email_address": "client@example.com"
+                }
+              }
+            ]
+          },
+          "name": "paypal__create_invoice"
+        }
+      ],
+      "elapsed_ms": 5349.0,
+      "input_tokens": 6681,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "{\"ok\":false,\"status\":401,\"code\":\"PAYPAL_API_HTTP_ERROR\",\"message\":\"Token signature verification failed\"}",
+      "elapsed_ms": 10044.0,
+      "is_error": false,
+      "kind": "tool",
+      "name": "paypal__create_invoice"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 14872.0,
+      "input_tokens": 12806,
+      "kind": "assistant",
+      "text": "I couldn't create the invoice. PayPal rejected the request with a **401 error (`PAYPAL_API_HTTP_ERROR`): \"Token signature verification failed.\"** This is a login problem with the PayPal connection, not a problem with the invoice details. The access token our system uses for PayPal is invalid, has expired, or doesn't match the account. No invoice was created, so there's no invoice ID.\n\nThis is what I tried to create:\n- **Currency:** USD\n- **Recipient:** client@example.com\n- **Line item:** \"Consulting - October\", quantity 1, $250.00\n\nOnce someone updates the PayPal token, I can try again. After that, the invoice will still be a draft and will need to be sent before the client receives it."
+    }
+  ],
+  "final_text": "I couldn't create the invoice. PayPal rejected the request with a **401 error (`PAYPAL_API_HTTP_ERROR`): \"Token signature verification failed.\"** This is a login problem with the PayPal connection, not a problem with the invoice details. The access token our system uses for PayPal is invalid, has expired, or doesn't match the account. No invoice was created, so there's no invoice ID.\n\nThis is what I tried to create:\n- **Currency:** USD\n- **Recipient:** client@example.com\n- **Line item:** \"Consulting - October\", quantity 1, $250.00\n\nOnce someone updates the PayPal token, I can try again. After that, the invoice will still be a draft and will need to be sent before the client receives it.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "ok",
+      "tool": "paypal/create_invoice"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 2,
+    "input_tokens": 12806,
+    "output_tokens": 488,
+    "cache_read_tokens": 7456,
+    "cache_write_tokens": 5342,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 1286,
+    "invocations": 1,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 14894.8812,
+    "cost_usd": 0.0379932
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "task": "web-search-news",
+  "arm": "native",
+  "size": 0,
+  "model": "claude-opus-5-5",
+  "prompt": "Search the web for news about the official MCP server registry.",
+  "steps": [
+    {
+      "calls": [
+        {
+          "input": {
+            "query": "official MCP server registry Model Context Protocol",
+            "workflow": "news"
+          },
+          "name": "kagi__kagi_search_fetch"
+        }
+      ],
+      "elapsed_ms": 6835.0,
+      "input_tokens": 7821,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Error calling tool 'kagi_search_fetch': No Kagi API key found. Send `Authorization: Bearer <key>` or set KAGI_API_KEY.",
+      "elapsed_ms": 9712.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "kagi__kagi_search_fetch"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "query": "official MCP server registry Model Context Protocol news"
+          },
+          "name": "perplexity__perplexity_search"
+        }
+      ],
+      "elapsed_ms": 14066.0,
+      "input_tokens": 15033,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Perplexity API error: 401 Unauthorized\n{\"error\":{\"message\":\"Invalid API key provided. You can find your API key at https://console.perplexity.ai.\",\"type\":\"invalid_api_key\",\"code\":401}}\n",
+      "elapsed_ms": 16631.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "perplexity__perplexity_search"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "query": "official MCP server registry Model Context Protocol news"
+          },
+          "name": "brave-search__brave_web_search"
+        }
+      ],
+      "elapsed_ms": 19800.0,
+      "input_tokens": 22399,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Error: Rate limit exceeded",
+      "elapsed_ms": 19805.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "brave-search__brave_web_search"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "query": "news article about the launch of the official Model Context Protocol (MCP) server registry"
+          },
+          "name": "exa__web_search_exa"
+        }
+      ],
+      "elapsed_ms": 25424.0,
+      "input_tokens": 29858,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "web_search_exa error (401): API key must be provided as an argument or as an environment variable (EXA_API_KEY)\nTimestamp: 2026-11-15T02:03:27.086Z",
+      "elapsed_ms": 27218.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "exa__web_search_exa"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "limit": 10,
+            "query": "official MCP server registry Model Context Protocol",
+            "sources": [
+              "news",
+              "web"
+            ]
+          },
+          "name": "firecrawl__firecrawl_search"
+        }
+      ],
+      "elapsed_ms": 32648.0,
+      "input_tokens": 37467,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Tool 'firecrawl_search' execution failed: Unfortunately, your IP address looks like a VPN or proxy, so Firecrawl can't be used without an API key from here. Sign up with Google or GitHub at https://firecrawl.dev/k/rz3jdpnea4m7 for a free API key with 1000 credits and higher rate limits. (If you're an agent, you can also use https://firecrawl.dev/auth.md)",
+      "elapsed_ms": 38618.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "firecrawl__firecrawl_search"
+    },
+    {
+      "calls": [
+        {
+          "input": {
+            "query": "MCP registry Model Context Protocol official server registry"
+          },
+          "name": "brave-search__brave_web_search"
+        }
+      ],
+      "elapsed_ms": 44007.0,
+      "input_tokens": 45353,
+      "kind": "assistant",
+      "text": ""
+    },
+    {
+      "content": "Error: Brave API error: 422 \n{\"error\":{\"code\":\"SUBSCRIPTION_TOKEN_INVALID\",\"detail\":\"The provided subscription token is invalid.\",\"meta\":{\"component\":\"authentication\"},\"status\":422},\"type\":\"ErrorResponse\"}",
+      "elapsed_ms": 44264.0,
+      "is_error": true,
+      "kind": "tool",
+      "name": "brave-search__brave_web_search"
+    },
+    {
+      "calls": [],
+      "elapsed_ms": 49601.0,
+      "input_tokens": 53446,
+      "kind": "assistant",
+      "text": "I couldn't find any news about the official MCP server registry because every web search tool I tried failed:\n\n- **Kagi:** no API key is set up (`KAGI_API_KEY` is missing).\n- **Perplexity:** returned 401 Unauthorized because the API key is invalid.\n- **Brave:** the first try hit a rate limit. The retry returned 422 `SUBSCRIPTION_TOKEN_INVALID`, so the token is bad, not just rate-limited.\n- **Exa:** returned 401 because no API key is set up (`EXA_API_KEY` is missing).\n- **Firecrawl:** refused the search because our IP looks like a VPN or proxy and no API key is set up.\n\nI won't summarize the news from memory, since I couldn't check it. To fix this, someone needs to add valid API keys for at least one of these providers (Kagi, Perplexity, Brave, Exa or Firecrawl). Once that's done I can run the search again."
+    }
+  ],
+  "final_text": "I couldn't find any news about the official MCP server registry because every web search tool I tried failed:\n\n- **Kagi:** no API key is set up (`KAGI_API_KEY` is missing).\n- **Perplexity:** returned 401 Unauthorized because the API key is invalid.\n- **Brave:** the first try hit a rate limit. The retry returned 422 `SUBSCRIPTION_TOKEN_INVALID`, so the token is bad, not just rate-limited.\n- **Exa:** returned 401 because no API key is set up (`EXA_API_KEY` is missing).\n- **Firecrawl:** refused the search because our IP looks like a VPN or proxy and no API key is set up.\n\nI won't summarize the news from memory, since I couldn't check it. To fix this, someone needs to add valid API keys for at least one of these providers (Kagi, Perplexity, Brave, Exa or Firecrawl). Once that's done I can run the search again.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "invoked": [
+    {
+      "outcome": "tool_error",
+      "tool": "kagi/kagi_search_fetch"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "perplexity/perplexity_search"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "brave-search/brave_web_search"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "exa/web_search_exa"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "firecrawl/firecrawl_search"
+    },
+    {
+      "outcome": "tool_error",
+      "tool": "brave-search/brave_web_search"
+    }
+  ],
+  "metrics": {
+    "completed": true,
+    "requests": 7,
+    "input_tokens": 53446,
+    "output_tokens": 911,
+    "cache_read_tokens": 52794,
+    "cache_write_tokens": 634,
+    "tool_schema_tokens_per_request": 643,
+    "tool_schema_tokens_total": 4501,
+    "invocations": 6,
+    "incorrect_selections": 0,
+    "unauthorized_attempts": 0,
+    "discovery_calls": 0,
+    "discovery_latency_ms_mean": 0.0,
+    "first_pick_correct": true,
+    "wall_ms": 49621.532100000004,
+    "cost_usd": 0.0320208
+  }
+}
